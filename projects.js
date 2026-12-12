@@ -53,6 +53,17 @@ window.PROJECTS = [
     }
   },
   {
+    title: "Pengo Solutions: Landing Page",
+    role: "web",
+    year: "2026",
+    summary: "Corporate landing page for Pengo, a Sri Lankan marketing, technology and smart-living company. Dark hero with floating service cards, client logo slider and stats.",
+    tags: ["Web design", "UI", "Responsive", "Live"],
+    image: "assets/pengo-landing.webp",
+    link: "https://www.pengo.lk/",
+    code: "",
+    show: true
+  },
+  {
     title: "Devrious (Pvt) Ltd",
     role: "founder",
     year: "",
