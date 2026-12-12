@@ -4,6 +4,7 @@
    for role "engineering", as a case study on dev.html.
 
    role:  "engineering" | "founder" | "web" | "system" | "entrepreneur" | "content" | "art"
+          or several at once: ["engineering", "web"]
    image: put the file in /assets and write its path here
    link:  live demo ("" if none)
    code:  GitHub repo URL ("" if private)
@@ -12,6 +13,17 @@
    ========================================================= */
 
 window.PROJECTS = [
+  {
+    title: "Pengo Solutions: Landing Page",
+    role: ["engineering", "web"],
+    year: "2026",
+    summary: "Corporate landing page for Pengo, a Sri Lankan marketing, technology and smart-living company, built in React. Dark hero with floating service cards, client logo slider and stats.",
+    tags: ["React", "JavaScript", "Responsive UI", "Live"],
+    image: "assets/pengo-landing.webp",
+    link: "https://www.pengo.lk/",
+    code: "",
+    show: true
+  },
   {
     id: "pengo-dashboard",
     title: "Pengo Management Dashboard",
@@ -51,17 +63,6 @@ window.PROJECTS = [
       stack: ["Django", "MySQL", "Meta campaign data", "REST API"],
       result: "Data model covers campaign metrics (reach, impressions, spend, CPC, cost per result, engagement) and page metrics (reactions, link clicks, followers). Build in progress."
     }
-  },
-  {
-    title: "Pengo Solutions: Landing Page",
-    role: "web",
-    year: "2026",
-    summary: "Corporate landing page for Pengo, a Sri Lankan marketing, technology and smart-living company, built in React. Dark hero with floating service cards, client logo slider and stats.",
-    tags: ["React", "JavaScript", "Responsive UI", "Live"],
-    image: "assets/pengo-landing.webp",
-    link: "https://www.pengo.lk/",
-    code: "",
-    show: true
   },
   {
     title: "Devrious (Pvt) Ltd",

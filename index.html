@@ -313,7 +313,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </main>
 <div class="toast" role="status" aria-live="polite">Email copied</div>
 
-<script src="projects.js"></script>
+<script src="projects.js?v=20261212b"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -358,17 +358,19 @@ setHat(0);
 
 /* ---------- gallery ---------- */
 const P = (window.PROJECTS || []).filter(p => p && p.show);
+const rolesOf = p => Array.isArray(p.role) ? p.role : [p.role];
+const hasRole = (p, f) => rolesOf(p).includes(f);
 const filters = $('.filters'), track = $('.room-track'), scroller = $('.room-scroll');
 const cats = [{ id: 'engineering', name: 'Engineering' }, { id: 'all', name: 'All' }, ...ROLES.map(r => ({ id: r.id, name: r.name }))];
-filters.innerHTML = cats.map(c => { const n = c.id === 'all' ? P.length : P.filter(p => p.role === c.id).length; return `<button type="button" data-f="${c.id}" aria-pressed="${c.id === 'engineering'}">${esc(c.name)}<sup>${n}</sup></button>`; }).join('');
+filters.innerHTML = cats.map(c => { const n = c.id === 'all' ? P.length : P.filter(p => hasRole(p, c.id)).length; return `<button type="button" data-f="${c.id}" aria-pressed="${c.id === 'engineering'}">${esc(c.name)}<sup>${n}</sup></button>`; }).join('');
 const roleName = id => id === 'engineering' ? 'Engineering' : ((ROLES.find(r => r.id === id) || {}).name || '');
 const emptyCard = (label) => `<article class="piece empty"><span class="lamp" aria-hidden="true"></span><div class="fr"><div class="mat"><span class="hand">next piece<br>in the studio</span></div></div><div class="plaque"><h3>Coming soon</h3><span class="mono">${esc(label)}</span></div></article>`;
 const render = (f) => {
-  const items = f === 'all' ? P : P.filter(p => p.role === f);
+  const items = f === 'all' ? P : P.filter(p => hasRole(p, f));
   let html = items.map(p => {
     const inner = `<div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></div>`;
     const fr = p.caseStudy ? `<a class="fr" href="dev.html#${esc(p.id)}" data-cursor="Case">${inner}</a>` : p.link ? `<a class="fr" href="${esc(p.link)}" target="_blank" rel="noopener" data-cursor="Open">${inner}</a>` : `<div class="fr" data-cursor="View">${inner}</div>`;
-    return `<article class="piece"><span class="lamp" aria-hidden="true"></span>${fr}<div class="plaque"><h3>${esc(p.title)}</h3><span class="mono">${esc(roleName(p.role))}${p.year ? ' · ' + esc(p.year) : ''}</span><p>${esc(p.summary)}</p><div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>${p.caseStudy ? `<a class="cs-link" href="dev.html#${esc(p.id)}">Read case study →</a>` : ''}${p.code ? `<a class="cs-link" href="${esc(p.code)}" target="_blank" rel="noopener">Code ↗</a>` : ''}</div></article>`;
+    return `<article class="piece"><span class="lamp" aria-hidden="true"></span>${fr}<div class="plaque"><h3>${esc(p.title)}</h3><span class="mono">${esc(rolesOf(p).map(roleName).join(' · '))}${p.year ? ' · ' + esc(p.year) : ''}</span><p>${esc(p.summary)}</p><div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>${p.caseStudy ? `<a class="cs-link" href="dev.html#${esc(p.id)}">Read case study →</a>` : ''}${p.code ? `<a class="cs-link" href="${esc(p.code)}" target="_blank" rel="noopener">Code ↗</a>` : ''}</div></article>`;
   }).join('');
   html += emptyCard(f === 'all' ? 'More work on the way' : f === 'engineering' ? 'Spring Boot booking system, in the build' : roleName(f));
   track.innerHTML = html;
