@@ -1,14 +1,57 @@
 /* =========================================================
    PROJECTS  —  add your work here, newest first.
-   Every entry shows up on the gallery wall under its role.
+   Shows on the home gallery wall (filtered by role) and,
+   for role "engineering", as a case study on dev.html.
 
-   role:  "founder" | "web" | "system" | "entrepreneur" | "content" | "art"
+   role:  "engineering" | "founder" | "web" | "system" | "entrepreneur" | "content" | "art"
    image: put the file in /assets and write its path here
-   link:  live site, GitHub, Behance, YouTube… ("" if none)
+   link:  live demo ("" if none)
+   code:  GitHub repo URL ("" if private)
    show:  true to display, false to hide without deleting
+   caseStudy (engineering only): problem, role, stack[], result, status
    ========================================================= */
 
 window.PROJECTS = [
+  {
+    id: "pengo-dashboard",
+    title: "Pengo Management Dashboard",
+    role: "engineering",
+    year: "2026",
+    summary: "Internal dashboard for a digital agency: tasks, file uploads and email notifications, deployed on Google Cloud.",
+    tags: ["Django", "Python", "MySQL", "Cloud Run"],
+    image: "assets/illus/pengo-dashboard.svg",
+    imageNote: "Illustration. Real screenshots coming.",
+    link: "",
+    code: "",
+    show: true,
+    caseStudy: {
+      status: "Client project",
+      problem: "Pengo, a digital marketing and IT company, needed one internal place to manage team tasks, upload work files and notify people by email, instead of spreading it across chats.",
+      role: "Designed the data model and screens, built the Django back end, and handled deployment and cloud storage.",
+      stack: ["Django", "Python", "MySQL", "Brevo SMTP", "Google Cloud Run", "Google Cloud Storage"],
+      result: "Running on Google Cloud Run with file uploads to Cloud Storage and transactional email through Brevo. Tracked a 403 on the upload API down to Cloud Storage object permissions."
+    }
+  },
+  {
+    id: "agency-system",
+    title: "Agency Management System",
+    role: "engineering",
+    year: "2026",
+    summary: "System design for running a marketing agency: jobs, content plans and Meta campaign reports in one place.",
+    tags: ["System design", "Django", "Data model"],
+    image: "assets/illus/agency-system.svg",
+    imageNote: "Illustration of the data model.",
+    link: "",
+    code: "",
+    show: true,
+    caseStudy: {
+      status: "In design",
+      problem: "Agencies track employee jobs, content plans and Meta ad performance in separate sheets, so reporting to clients is slow and manual.",
+      role: "Gathered requirements and designed the workflow and data model: admin-first content approval, job assignment, and a mixed model where staff log finished work and campaign metrics come in automatically.",
+      stack: ["Django", "MySQL", "Meta campaign data", "REST API"],
+      result: "Data model covers campaign metrics (reach, impressions, spend, CPC, cost per result, engagement) and page metrics (reactions, link clicks, followers). Build in progress."
+    }
+  },
   {
     title: "Devrious (Pvt) Ltd",
     role: "founder",
@@ -17,51 +60,47 @@ window.PROJECTS = [
     tags: ["Brand", "Strategy", "Design"],
     image: "assets/devrious.webp",
     link: "https://www.devrious.lk/",
+    code: "",
     show: true
   },
 
-  /* Older pieces from the previous portfolio. Set show: true to put them back on the wall. */
+  /* Hidden until rebuilt properly. */
   {
-    title: "Luxury Beauty Salon",
+    title: "Luxury Beauty Salon (to be rebuilt in Spring Boot + React)",
     role: "web",
     year: "",
-    summary: "Booking site for a beauty salon with online appointments and service management.",
+    summary: "Booking site for a beauty salon.",
     tags: ["HTML", "CSS", "JavaScript"],
     image: "assets/salon.webp",
     link: "",
+    code: "",
     show: false
   },
   {
-    title: "Product Preview Card",
+    title: "Product Preview Card (UI practice)",
     role: "web",
     year: "",
-    summary: "Interactive product card with pricing and responsive layout.",
-    tags: ["React", "UI"],
+    summary: "Responsive product card, built as UI practice.",
+    tags: ["React", "UI practice"],
     image: "assets/product-card.webp",
     link: "",
-    show: false
-  },
-  {
-    title: "Recipe Platform",
-    role: "system",
-    year: "",
-    summary: "Recipe sharing platform with search and filters.",
-    tags: ["Node.js", "MongoDB", "REST API"],
-    image: "assets/recipe.webp",
-    link: "",
+    code: "",
     show: false
   }
 
   /* Template — copy, fill, and set show: true
   ,{
+    id: "booking-system",
     title: "",
-    role: "web",
-    year: "2026",
+    role: "engineering",
+    year: "2027",
     summary: "",
     tags: [],
-    image: "assets/your-image.webp",
-    link: "",
-    show: true
+    image: "assets/your-screenshot.webp",
+    link: "https://your-live-demo",
+    code: "https://github.com/RanganaMunasinghe/your-repo",
+    show: true,
+    caseStudy: { status: "Personal project", problem: "", role: "", stack: [], result: "" }
   }
   */
 ];

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><filter id="w"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#141312" stroke-width="1.4" opacity=".35"/></pattern></defs><rect width="400" height="300" fill="#F1EEE8"/><g filter="url(#w)" fill="none" stroke="#141312" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="30" y="30" width="340" height="240" rx="12" fill="#FAF8F4"/>
+<rect x="30" y="30" width="70" height="240" rx="12" fill="#141312"/>
+<path d="M48 62 H82 M48 92 H78 M48 117 H82 M48 142 H74" stroke="#FAF8F4" stroke-width="4"/><path d="M48 92 H78" stroke="#D7000F" stroke-width="5"/>
+<rect x="118" y="48" width="70" height="44" rx="6"/><rect x="200" y="48" width="70" height="44" rx="6" fill="#D7000F" stroke="#141312"/><rect x="282" y="48" width="70" height="44" rx="6"/>
+<path d="M130 64 H170 M212 64 H250 M294 64 H334" stroke-width="3"/>
+<rect x="118" y="108" width="234" height="62" rx="6" fill="url(#h)"/>
+<path d="M118 190 H352 M118 214 H352 M118 238 H352" stroke-width="2.5"/>
+<path d="M130 202 h50 M200 202 h70 M300 202 h30 M130 226 h40 M200 226 h80 M300 226 h30" stroke-width="3"/>
+<circle cx="338" cy="202" r="5" fill="#D7000F" stroke="none"/><circle cx="338" cy="226" r="5" fill="#141312" stroke="none"/>
+<path d="M300 110 l0 50 l14 -12 l10 22 l9 -4 l-10 -22 l18 -2 z" fill="#FAF8F4" stroke-width="3"/>
+</g></svg>

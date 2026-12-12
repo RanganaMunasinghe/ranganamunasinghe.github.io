@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Nimesh Munasinghe","jobTitle":"Co-Founder","worksFor":{"@type":"Organization","name":"Devrious (Pvt) Ltd","url":"https://www.devrious.lk/"},"email":"mailto:rangananimesh097@gmail.com","url":"https://ranganamunasinghe.github.io/","sameAs":["https://www.linkedin.com/in/ranganan/","https://www.devrious.lk/"],"address":{"@type":"PostalAddress","addressCountry":"LK"}}
+{"@context":"https://schema.org","@type":"Person","name":"Nimesh Munasinghe","jobTitle":"Co-Founder","worksFor":{"@type":"Organization","name":"Devrious (Pvt) Ltd","url":"https://www.devrious.lk/"},"email":"mailto:rangananimesh097@gmail.com","url":"https://ranganamunasinghe.github.io/","sameAs":["https://github.com/RanganaMunasinghe","https://www.linkedin.com/in/ranganan/","https://www.devrious.lk/"],"address":{"@type":"PostalAddress","addressCountry":"LK"}}
 </script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -72,6 +72,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .navp a{padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;transition:background .3s,color .3s}
 .navp a:hover,.navp a.on{background:var(--ink);color:var(--wall)}
 .mailp{gap:12px;padding:5px 5px 5px 16px}
+.hdr-r{display:flex;gap:8px;align-items:center}.ghp{padding:9px 14px}
+.navp a.dev{background:var(--red);color:#fff}.navp a.dev:hover{background:var(--ink)}
 .mailp .mono{font-size:12px}
 .mailp button{background:var(--red);color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px}
 .burger{display:none;width:46px;height:46px;padding:0;justify-content:center}
@@ -82,17 +84,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu-open .mmenu{clip-path:circle(150% at calc(100% - 40px) 37px);visibility:visible}
 .mmenu a{font-family:var(--f-d);font-weight:900;font-size:clamp(40px,12vw,80px);letter-spacing:-.04em;line-height:1}
 .mmenu .hand{color:#fff;margin-top:26px}
-@media (max-width:900px){.navp,.mailp{display:none}.burger{display:inline-flex;position:relative}}
+@media (max-width:1100px){.mailp{display:none}}
+@media (max-width:900px){.navp,.mailp{display:none}.ghp span{display:none}.burger{display:inline-flex;position:relative}}
 </style>
 <header class="hdr">
   <div class="hdr-in">
     <a class="pill brand" href="#top" aria-label="Nimesh Munasinghe, home"><i>NM</i>Nimesh</a>
-    <nav class="pill navp" aria-label="Main"><a href="#hats">Hats</a><a href="#story">Story</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+    <nav class="pill navp" aria-label="Main"><a href="dev.html" class="dev">Dev</a><a href="#hats">Hats</a><a href="#story">Story</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+    <div class="hdr-r"><a class="pill ghp" href="https://github.com/RanganaMunasinghe" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a>
     <div class="pill mailp"><span class="mono">rangananimesh097@gmail.com</span><button class="copy" data-copy="rangananimesh097@gmail.com">Copy</button></div>
     <button class="pill burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
-<div class="mmenu" id="mmenu"><a href="#hats">Hats</a><a href="#story">Story</a><a href="#work">Work</a><a href="#contact">Contact</a><span class="hand">rangananimesh097@gmail.com</span></div>
+<div class="mmenu" id="mmenu"><a href="dev.html">Dev / CV</a><a href="#hats">Hats</a><a href="#story">Story</a><a href="#work">Work</a><a href="#contact">Contact</a><a href="https://github.com/RanganaMunasinghe" target="_blank" rel="noopener">GitHub ↗</a><span class="hand">rangananimesh097@gmail.com</span></div>
 
 <main id="main">
 <style>
@@ -131,9 +136,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <a class="chip" href="#hats" data-hat="5" style="left:30%;top:90%">Artist</a>
     </div>
   </div>
-  <div class="hero-foot"><p data-fade>Co-Founder of Devrious (Pvt) Ltd. I wear six hats and they all point at one thing: work that looks good and actually works.</p><span class="mono" data-fade>Sri Lanka · scroll ↓</span></div>
+  <div class="hero-foot"><p data-fade>Software developer and Co-Founder of Devrious (Pvt) Ltd. I build back ends in Java, Spring Boot and Django, and I design the front ends too.</p><a class="pill red open" href="dev.html" data-fade><span class="dot"></span>Open to junior &amp; intern SE roles · CV →</a></div>
 </section>
 
+
+<style>
+.skills{background:var(--ink);color:var(--wall);overflow:hidden;border-block:1.5px solid var(--ink)}
+.skills-in{display:flex;align-items:center}
+.skills .lbl{flex:none;background:var(--red);color:#fff;font-family:var(--f-m);font-size:12px;padding:18px 20px;z-index:2;white-space:nowrap}
+.sk-track{display:flex;width:max-content;animation:sk 38s linear infinite}
+.sk-track span{font-family:var(--f-d);font-weight:600;font-size:clamp(16px,1.6vw,22px);padding:14px 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.sk-track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.skills:hover .sk-track{animation-play-state:paused}
+@keyframes sk{to{transform:translateX(-50%)}}
+.open .dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+</style>
+<section class="skills" aria-label="Tech stack"><div class="skills-in"><span class="lbl">Stack →</span><div class="sk-wrap" style="overflow:hidden"><div class="sk-track"><span>Java</span><span>Spring Boot</span><span>Python</span><span>Django</span><span>JavaScript</span><span>React</span><span>REST APIs</span><span>MySQL</span><span>Firebase</span><span>Kotlin</span><span>Git</span><span>Google Cloud Run</span><span aria-hidden="true">Java</span><span aria-hidden="true">Spring Boot</span><span aria-hidden="true">Python</span><span aria-hidden="true">Django</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">React</span><span aria-hidden="true">REST APIs</span><span aria-hidden="true">MySQL</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">Git</span><span aria-hidden="true">Google Cloud Run</span></div></div></div></section>
 <style>
 .hats{position:relative}
 .hats-pin{height:100svh;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;padding:100px var(--gut) 40px;max-width:var(--max);margin:0 auto}
@@ -230,6 +249,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plaque .mono{color:var(--muted);display:block;margin-top:2px}
 .plaque p{font-size:14px;margin-top:8px;color:var(--ink-2)}
 .plaque .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cs-link{display:inline-block;margin:12px 12px 0 0;font-weight:600;font-size:13px;border-bottom:1.5px solid var(--red)}
 .plaque .tags span{font-family:var(--f-m);font-size:10px;border:1px solid rgba(20,19,18,.3);border-radius:999px;padding:3px 8px}
 .piece.empty .mat{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,var(--paper) 0 14px,var(--wall-2) 14px 15px)}
 .piece.empty .hand{color:var(--ink);font-size:clamp(28px,2.6vw,38px)}
@@ -260,9 +280,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .contact h2{font-size:clamp(2.6rem,8.4vw,9rem);margin:18px 0 10px}
 .contact h2 .r{color:var(--red)}
 .contact .hand{color:#f4d9d3}
-.c-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(50px,6vw,90px);border-top:1px solid rgba(236,233,227,.18)}
+.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(50px,6vw,90px);border-top:1px solid rgba(236,233,227,.18)}
 .c-grid a,.c-grid button{display:flex;flex-direction:column;gap:10px;padding:28px 22px 30px;border-right:1px solid rgba(236,233,227,.18);text-align:left;transition:background .4s}
-.c-grid>*:last-child{border-right:0}
+.c-grid>*{border-bottom:1px solid rgba(236,233,227,.18)}.c-grid>*:nth-child(3n){border-right:0}
 .c-grid a:hover,.c-grid button:hover{background:rgba(236,233,227,.06)}
 .c-grid .mono{color:#9b958d}
 .c-grid b{font-family:var(--f-d);font-weight:600;font-size:clamp(15px,1.3vw,19px);letter-spacing:-.01em;word-break:break-word}
@@ -276,13 +296,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="contact" id="contact">
   <div class="wrap">
     <span class="mono k">04 — Say hi</span>
-    <h2 class="disp" data-rise>Got a project?<br><span class="r">Let's build it.</span></h2>
-    <p class="hand">websites, systems, brands, content. or just a crazy idea.</p>
+    <h2 class="disp" data-rise>Hiring, or got a project?<br><span class="r">Let's talk.</span></h2>
+    <p class="hand">open to junior &amp; intern software engineer roles. client work goes through devrious.</p>
     <div class="c-grid">
       <button class="copy" data-copy="rangananimesh097@gmail.com" data-cursor="Copy"><span class="mono">Email · tap to copy</span><b>rangananimesh097@gmail.com</b></button>
       <a href="https://wa.me/94785432300?text=Hi%20Nimesh%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" data-cursor="Chat"><span class="mono">WhatsApp</span><b>+94 78 543 2300</b></a>
       <a href="https://www.linkedin.com/in/ranganan/" target="_blank" rel="noopener" data-cursor="Open"><span class="mono">LinkedIn</span><b>in/ranganan</b></a>
       <a href="https://www.devrious.lk/" target="_blank" rel="noopener" data-cursor="Visit"><span class="mono">Studio</span><b>devrious.lk</b></a>
+      <a href="https://github.com/RanganaMunasinghe" target="_blank" rel="noopener" data-cursor="Code"><span class="mono">GitHub</span><b>RanganaMunasinghe</b></a>
+      <a class="cv-link" href="assets/Nimesh-Munasinghe-CV.pdf" download data-cursor="CV"><span class="mono">Résumé</span><b class="cv-label">Download CV (PDF)</b></a>
     </div>
   </div>
   <div class="big-name" aria-hidden="true">NIMESH</div>
@@ -337,18 +359,18 @@ setHat(0);
 /* ---------- gallery ---------- */
 const P = (window.PROJECTS || []).filter(p => p && p.show);
 const filters = $('.filters'), track = $('.room-track'), scroller = $('.room-scroll');
-const cats = [{ id: 'all', name: 'All' }, ...ROLES.map(r => ({ id: r.id, name: r.name }))];
-filters.innerHTML = cats.map(c => { const n = c.id === 'all' ? P.length : P.filter(p => p.role === c.id).length; return `<button type="button" data-f="${c.id}" aria-pressed="${c.id === 'all'}">${esc(c.name)}<sup>${n}</sup></button>`; }).join('');
-const roleName = id => (ROLES.find(r => r.id === id) || {}).name || '';
+const cats = [{ id: 'engineering', name: 'Engineering' }, { id: 'all', name: 'All' }, ...ROLES.map(r => ({ id: r.id, name: r.name }))];
+filters.innerHTML = cats.map(c => { const n = c.id === 'all' ? P.length : P.filter(p => p.role === c.id).length; return `<button type="button" data-f="${c.id}" aria-pressed="${c.id === 'engineering'}">${esc(c.name)}<sup>${n}</sup></button>`; }).join('');
+const roleName = id => id === 'engineering' ? 'Engineering' : ((ROLES.find(r => r.id === id) || {}).name || '');
 const emptyCard = (label) => `<article class="piece empty"><span class="lamp" aria-hidden="true"></span><div class="fr"><div class="mat"><span class="hand">next piece<br>in the studio</span></div></div><div class="plaque"><h3>Coming soon</h3><span class="mono">${esc(label)}</span></div></article>`;
 const render = (f) => {
   const items = f === 'all' ? P : P.filter(p => p.role === f);
   let html = items.map(p => {
     const inner = `<div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></div>`;
-    const fr = p.link ? `<a class="fr" href="${esc(p.link)}" target="_blank" rel="noopener" data-cursor="Open">${inner}</a>` : `<div class="fr" data-cursor="View">${inner}</div>`;
-    return `<article class="piece"><span class="lamp" aria-hidden="true"></span>${fr}<div class="plaque"><h3>${esc(p.title)}</h3><span class="mono">${esc(roleName(p.role))}${p.year ? ' · ' + esc(p.year) : ''}</span><p>${esc(p.summary)}</p><div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></article>`;
+    const fr = p.caseStudy ? `<a class="fr" href="dev.html#${esc(p.id)}" data-cursor="Case">${inner}</a>` : p.link ? `<a class="fr" href="${esc(p.link)}" target="_blank" rel="noopener" data-cursor="Open">${inner}</a>` : `<div class="fr" data-cursor="View">${inner}</div>`;
+    return `<article class="piece"><span class="lamp" aria-hidden="true"></span>${fr}<div class="plaque"><h3>${esc(p.title)}</h3><span class="mono">${esc(roleName(p.role))}${p.year ? ' · ' + esc(p.year) : ''}</span><p>${esc(p.summary)}</p><div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>${p.caseStudy ? `<a class="cs-link" href="dev.html#${esc(p.id)}">Read case study →</a>` : ''}${p.code ? `<a class="cs-link" href="${esc(p.code)}" target="_blank" rel="noopener">Code ↗</a>` : ''}</div></article>`;
   }).join('');
-  html += emptyCard(f === 'all' ? 'More work on the way' : roleName(f));
+  html += emptyCard(f === 'all' ? 'More work on the way' : f === 'engineering' ? 'Spring Boot booking system, in the build' : roleName(f));
   track.innerHTML = html;
   $('.rt').textContent = String($$('.piece', track).length).padStart(2, '0');
   $('.rc').textContent = '01';
@@ -369,6 +391,10 @@ $('.room-nav .prev').addEventListener('click', () => go(-1));
 scroller.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
 scroller.addEventListener('scroll', () => { const n = $$('.piece', track).length; const i = Math.round(scroller.scrollLeft / pieceW()); $('.rc').textContent = String(Math.min(n, i + 1)).padStart(2, '0'); }, { passive: true });
 
+/* ---------- CV: if the PDF isn't uploaded yet, turn links into a request ---------- */
+fetch('assets/Nimesh-Munasinghe-CV.pdf', { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; }).catch(() => {
+  $$('.cv-link').forEach(a => { a.removeAttribute('download'); a.href = 'mailto:rangananimesh097@gmail.com?subject=CV%20request'; const l = a.querySelector('.cv-label'); if (l) l.textContent = 'Request my CV'; });
+});
 /* ---------- copy email ---------- */
 const toast = $('.toast');
 $$('.copy').forEach(b => b.addEventListener('click', async () => {
@@ -399,7 +425,7 @@ if (fine && window.gsap) {
   });
   bindCursor(document);
 }
-render('all');
+render('engineering');
 
 /* ---------- halftone portrait ---------- */
 const stage = $('.stage'), cv = $('canvas', stage), ctx = cv.getContext('2d');
