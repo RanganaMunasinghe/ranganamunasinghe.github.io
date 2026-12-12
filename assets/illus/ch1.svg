@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><filter id="w"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#141312" stroke-width="1.4" opacity=".35"/></pattern></defs><rect width="400" height="500" fill="#F5F0E8"/><g filter="url(#w)" fill="none" stroke="#141312" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="60" y="60" width="280" height="210" rx="10" fill="#FAF8F4" transform="rotate(-4 200 165)"/>
+<path d="M70 70 V270" transform="rotate(-4 200 165)" stroke-dasharray="4 10" stroke-width="3"/>
+<g transform="rotate(-4 200 165)">
+<circle cx="150" cy="150" r="40"/><path d="M135 165 L150 125 L165 165 M140 152 H160" stroke="#D7000F"/>
+<path d="M230 120 l40 0 l-20 40 z" fill="url(#h)"/><path d="M220 200 C 240 180, 270 220, 300 195" stroke="#D7000F"/>
+<path d="M110 225 H190" stroke-width="2.5"/>
+</g>
+<rect x="50" y="320" width="300" height="130" rx="10" fill="#FAF8F4"/>
+<path d="M88 320 V450 M126 320 V450 M164 320 V450 M202 320 V450 M240 320 V450 M278 320 V450 M316 320 V450" stroke-width="3"/>
+<rect x="76" y="320" width="22" height="75" fill="#141312"/><rect x="114" y="320" width="22" height="75" fill="#141312"/><rect x="190" y="320" width="22" height="75" fill="#D7000F" stroke="#141312"/><rect x="228" y="320" width="22" height="75" fill="#141312"/><rect x="266" y="320" width="22" height="75" fill="#141312"/>
+<path d="M330 120 V180 C330 196,306 196,308 184 C310 172,330 172,330 180" fill="#141312"/>
+<g transform="translate(320 260) rotate(25)"><rect x="-10" y="-70" width="20" height="90" fill="#D7000F"/><path d="M-10 20 L0 42 L10 20" fill="#FAF8F4"/></g>
+</g></svg>
