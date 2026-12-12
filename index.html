@@ -249,6 +249,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plaque .mono{color:var(--muted);display:block;margin-top:2px}
 .plaque p{font-size:14px;margin-top:8px;color:var(--ink-2)}
 .plaque .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.live-badge{position:absolute;top:-16px;right:-16px;z-index:4;display:inline-flex;align-items:center;gap:8px;background:#1f9e52;color:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;font-family:var(--f-m);font-size:12px;font-weight:500;box-shadow:0 3px 0 var(--ink);transform:rotate(4deg);transition:transform .3s var(--e)}
+.live-badge:hover{transform:rotate(0) translateY(2px)}
+.live-badge i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 1.8s infinite}
 .cs-link{display:inline-block;margin:12px 12px 0 0;font-weight:600;font-size:13px;border-bottom:1.5px solid var(--red)}
 .plaque .tags span{font-family:var(--f-m);font-size:10px;border:1px solid rgba(20,19,18,.3);border-radius:999px;padding:3px 8px}
 .piece.empty .mat{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,var(--paper) 0 14px,var(--wall-2) 14px 15px)}
@@ -313,7 +316,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </main>
 <div class="toast" role="status" aria-live="polite">Email copied</div>
 
-<script src="projects.js?v=20261212b"></script>
+<script src="projects.js?v=20261212c"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -370,7 +373,7 @@ const render = (f) => {
   let html = items.map(p => {
     const inner = `<div class="mat"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></div>`;
     const fr = p.caseStudy ? `<a class="fr" href="dev.html#${esc(p.id)}" data-cursor="Case">${inner}</a>` : p.link ? `<a class="fr" href="${esc(p.link)}" target="_blank" rel="noopener" data-cursor="Open">${inner}</a>` : `<div class="fr" data-cursor="View">${inner}</div>`;
-    return `<article class="piece"><span class="lamp" aria-hidden="true"></span>${fr}<div class="plaque"><h3>${esc(p.title)}</h3><span class="mono">${esc(rolesOf(p).map(roleName).join(' · '))}${p.year ? ' · ' + esc(p.year) : ''}</span><p>${esc(p.summary)}</p><div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>${p.caseStudy ? `<a class="cs-link" href="dev.html#${esc(p.id)}">Read case study →</a>` : ''}${p.code ? `<a class="cs-link" href="${esc(p.code)}" target="_blank" rel="noopener">Code ↗</a>` : ''}</div></article>`;
+    return `<article class="piece"><span class="lamp" aria-hidden="true"></span>${p.link ? `<a class="live-badge" href="${esc(p.link)}" target="_blank" rel="noopener"><i></i>Live</a>` : ''}${fr}<div class="plaque"><h3>${esc(p.title)}</h3><span class="mono">${esc(rolesOf(p).map(roleName).join(' · '))}${p.year ? ' · ' + esc(p.year) : ''}</span><p>${esc(p.summary)}</p><div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>${p.caseStudy ? `<a class="cs-link" href="dev.html#${esc(p.id)}">Read case study →</a>` : ''}${p.link && !p.caseStudy ? `<a class="cs-link" href="${esc(p.link)}" target="_blank" rel="noopener">Visit live site ↗</a>` : ''}${p.code ? `<a class="cs-link" href="${esc(p.code)}" target="_blank" rel="noopener">Code ↗</a>` : ''}</div></article>`;
   }).join('');
   html += emptyCard(f === 'all' ? 'More work on the way' : f === 'engineering' ? 'Spring Boot booking system, in the build' : roleName(f));
   track.innerHTML = html;

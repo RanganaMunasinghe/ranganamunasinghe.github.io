@@ -18,7 +18,7 @@ window.PROJECTS = [
     role: ["engineering", "web"],
     year: "2026",
     summary: "Corporate landing page for Pengo, a Sri Lankan marketing, technology and smart-living company, built in React. Dark hero with floating service cards, client logo slider and stats.",
-    tags: ["React", "JavaScript", "Responsive UI", "Live"],
+    tags: ["React", "JavaScript", "Responsive UI"],
     image: "assets/pengo-landing.webp",
     link: "https://www.pengo.lk/",
     code: "",
