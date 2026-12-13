@@ -16,7 +16,7 @@
 <link rel="icon" href="media/mark-dark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cinzel:wght@500;600&family=Manrope:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@500..800&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Hotel","name":"The Splendour Grand Hotel","url":"https://splendourgrand.com","logo":"https://splendourgrand.com/media/logo-dark.webp","image":"https://splendourgrand.com/media/exterior.webp","telephone":"+94112600200","email":"info@splendourgrand.com","address":{"@type":"PostalAddress","streetAddress":"No. 48/D, Kondurawa","addressLocality":"Polgasowita","postalCode":"10320","addressCountry":"LK"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Restaurant"},{"@type":"LocationFeatureSpecification","name":"Banquet hall"},{"@type":"LocationFeatureSpecification","name":"Lounge"}]}
 </script>
@@ -24,7 +24,7 @@
 <style>
 :root{
   --ivory:#F4EFE6; --ivory-2:#EAE2D4; --stone:#D9CFBF; --ink:#1A1714; --night:#12110F; --night-2:#1D1B18;
-  --gold:#A67F3A; --gold-l:#ECCB86; --bronze:#6E4F3C; --muted:#544C44; --muted-d:#C9C0B3;
+  --gold:#8F6A28; --gold-l:#F0D08C; --bronze:#5E412F; --muted:#463F38; --muted-d:#C9C0B3;
   --f-d:'Bodoni Moda',Didot,Georgia,serif; --f-l:'Cinzel',Georgia,serif; --f-b:'Manrope',system-ui,sans-serif; --f-s:'Pinyon Script',cursive;
   --gut:clamp(20px,4vw,72px); --sec:clamp(96px,13vw,200px); --max:1480px;
   --ease-out-expo:cubic-bezier(.19,1,.22,1); --ease-out-quart:cubic-bezier(.25,1,.5,1); --ease-out-quint:cubic-bezier(.22,1,.36,1);
@@ -39,8 +39,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:999}.skip:focus{left:8px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.label{font-family:var(--f-l);font-weight:600;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase}
-.disp{font-family:var(--f-d);font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.label{font-family:var(--f-l);font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.disp{font-family:var(--f-d);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
 .script{font-family:var(--f-s);text-transform:none;letter-spacing:0;color:var(--gold);font-weight:400}
 .it{font-family:var(--f-d);font-style:italic;text-transform:none}
 .dark{--fg:#F4EFE6;--line:rgba(244,239,230,.16);background:var(--night);color:var(--fg)}
@@ -58,6 +58,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .ul{background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-position:left bottom,right bottom;background-repeat:no-repeat;background-size:0% 1px,100% 1px;padding-bottom:3px;transition:background-size .8s var(--ease-out-quart)}
 @media (hover:hover){.ul:hover{background-size:100% 1px,0% 1px}}
 .grain{pointer-events:none;position:fixed;inset:-50%;width:200%;height:200%;z-index:95;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* readability boost: same style, heavier strokes */
+p,li,figcaption,.contact span:last-child{font-weight:500}
+.disp,.sp-step h3,.band .giant,.quote .q,.mmenu a.big,.loader .lt,.dr-copy h2{font-weight:500}
+.arch p.read,.facts b,.band-grid li,.contact span:last-child{font-weight:500}
+.arch p.read{color:#1A1714}
+.script{-webkit-text-stroke:.35px currentColor}
+.btn,.hdr nav a,.hdr .book,.chips span,.fl label,.ftr h4,.sp-dots button,.map .pin text{font-weight:700}
+.hero .sub,.sp-step p,.band-grid .txt p,.rooms .copy p{font-weight:500}
+.it{font-weight:500}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -174,7 +183,7 @@ video{transform:translateZ(0)}
 <style>
 .arch{position:relative;z-index:3;margin-top:-34vh;background:var(--ivory);border-start-start-radius:50vw;border-start-end-radius:50vw;padding:clamp(70px,9vw,140px) 0 var(--sec)}
 .arch .arc{display:block;width:min(1000px,92vw);margin:0 auto -4vw}
-.arch .arc text{font-family:var(--f-l);font-size:22px;letter-spacing:.42em;fill:var(--bronze)}
+.arch .arc text{font-family:var(--f-l);font-weight:700;font-size:23px;letter-spacing:.4em;fill:var(--bronze)}
 .arch .rose-s{width:64px;height:64px;margin:0 auto;color:var(--gold)}
 .arch h2{font-size:clamp(2.4rem,6.2vw,6.4rem);text-align:center;margin:clamp(28px,4vw,60px) auto 0;max-width:15ch}
 .arch h2 .it{font-weight:400;color:var(--bronze)}
@@ -220,7 +229,7 @@ video{transform:translateZ(0)}
 .sp-dots button{display:flex;align-items:center;gap:12px;justify-content:flex-end;color:rgba(244,239,230,.75);font-family:var(--f-l);font-size:12px;font-weight:600;letter-spacing:.2em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .sp-dots button i{width:7px;height:7px;border-radius:50%;border:1px solid currentColor;transition:background .4s,transform .4s}
 .sp-dots button.on{color:var(--gold-l)}.sp-dots button.on i{background:currentColor;transform:scale(1.3)}
-.sp-big{position:absolute;z-index:1;right:var(--gut);bottom:-.12em;font-family:var(--f-d);font-size:clamp(5rem,16vw,17rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(244,239,230,.22);pointer-events:none}
+.sp-big{position:absolute;z-index:1;right:var(--gut);bottom:-.12em;font-family:var(--f-d);font-size:clamp(5rem,16vw,17rem);line-height:.8;color:transparent;-webkit-text-stroke:1.2px rgba(244,239,230,.38);pointer-events:none}
 @media (max-width:800px){.sp-dots span{display:none}.sp-text{left:var(--gut);right:var(--gut)}}
 </style>
 <section class="spaces" id="spaces" data-ink="dark">
@@ -514,7 +523,7 @@ form.enq .btn{grid-column:1/-1;justify-self:start}
 .ftr-top img{width:150px;height:auto}
 .ftr h4{font-family:var(--f-l);font-weight:600;font-size:12px;letter-spacing:.3em;color:var(--gold-l);margin-bottom:16px}
 .ftr ul{list-style:none;display:grid;gap:8px;color:#F1EADF;overflow-wrap:anywhere}
-.ftr .word{font-family:var(--f-d);text-transform:uppercase;font-size:9.4vw;line-height:.82;white-space:nowrap;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(226,194,122,.32);margin:clamp(60px,8vw,110px) 0 26px}
+.ftr .word{font-family:var(--f-d);text-transform:uppercase;font-size:9.4vw;line-height:.82;white-space:nowrap;text-align:center;color:transparent;-webkit-text-stroke:1.2px rgba(240,208,140,.5);margin:clamp(60px,8vw,110px) 0 26px}
 .ftr-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted-d)}
 .mbar{display:none}
 @media (max-width:860px){.ftr-top{grid-template-columns:1fr 1fr}.ftr-top>div:first-child{grid-column:1/-1}
