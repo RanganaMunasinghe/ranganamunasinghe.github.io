@@ -26,6 +26,8 @@ a{color:inherit;text-decoration:none}
 .cap{position:fixed;left:0;right:0;bottom:clamp(60px,12vh,120px);z-index:4;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.7rem,3.6vw,3.2rem);letter-spacing:.01em;color:#f7e3a1;text-shadow:0 2px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(14px);transition:opacity 1s cubic-bezier(.25,1,.5,1),transform 1.2s cubic-bezier(.19,1,.22,1);pointer-events:none;padding:0 20px}
 .cap.on{opacity:1;transform:none}
 .small{position:fixed;left:clamp(20px,4vw,56px);bottom:26px;z-index:4;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(251,250,247,.45)}
+.hint{position:fixed;right:clamp(20px,4vw,56px);bottom:26px;z-index:4;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,227,161,.7)}
+.hint span{display:inline-block;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}
 .enter{position:fixed;left:50%;bottom:clamp(20px,5vh,50px);transform:translateX(-50%);z-index:6;display:none;padding:14px 26px;border-radius:999px;background:#c5a746;color:#05070d;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 .enter.on{display:inline-flex}
 .fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;background:radial-gradient(50% 45% at 50% 45%,#1d3fb4 0%,#071645 50%,#020308 100%);padding:30px}
@@ -61,6 +63,7 @@ setTimeout(function(){ if(!window.__introOk && !document.body.classList.contains
 <p class="cap" id="cap" aria-live="polite"></p>
 <a class="enter" id="enter" href="collections/">Enter the collection</a>
 <div class="small">Ratnapura · Ceylon</div>
+<div class="hint" aria-hidden="true">Scroll to enter <span>↓</span></div>
 <div class="fallback"><div><h1>Hold Ceylon<br>to the <em>light.</em></h1><p>Certified Ceylon sapphires from Ratnapura.</p><a class="enter on" style="position:static;transform:none" href="collections/">Enter the collection</a></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -73,10 +76,18 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // clean URLs (/collections/) where the host serves folder indexes; explicit file elsewhere
 const COLL = /github\.io$|localhost$/.test(location.hostname) ? 'collections/' : 'collections/index.html';
 document.querySelectorAll('a[href="collections/"]').forEach(a => a.setAttribute('href', COLL));
-const go = () => { try { sessionStorage.setItem('kgFromIntro', '1'); } catch (e) {} location.assign(COLL); };
+let gone = false;
+const go = () => { if (gone) return; gone = true; try { sessionStorage.setItem('kgFromIntro', '1'); } catch (e) {} location.assign(COLL); };
 $('#skip').addEventListener('click', e => { e.preventDefault(); go(); });
 $('#enter').addEventListener('click', e => { e.preventDefault(); go(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') go(); });
+// scroll or swipe down = go to the collection
+let leaving = false; const goOnce = () => { if (leaving) return; leaving = true; go(); };
+addEventListener('wheel', e => { if (e.deltaY > 25) goOnce(); }, { passive: true });
+let ty = null;
+addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', e => { if (ty !== null && ty - e.touches[0].clientY > 50) goOnce(); }, { passive: true });
+addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') goOnce(); });
 // returning with the back button: start again from a clean state
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 const cap = $('#cap'); let capT;
@@ -93,6 +104,8 @@ if (mobile) {
   let ci = 0;
   film.addEventListener('timeupdate', () => { while (ci < CAPS.length && film.currentTime >= CAPS[ci][0]) caption(CAPS[ci++][1]); });
   film.addEventListener('ended', go);
+  film.addEventListener('timeupdate', () => { if (film.duration && film.currentTime >= film.duration - .12) go(); });
+  film.addEventListener('playing', () => { setTimeout(go, ((film.duration || 8.7) - film.currentTime) * 1000 + 900); }, { once: true });
   film.addEventListener('error', () => { ready(); document.body.classList.add('no3d'); });
   const play = () => film.play().then(() => { $('#tap').classList.remove('on'); }).catch(() => { ready(); $('#tap').classList.add('on'); });
   $('#tapBtn').addEventListener('click', play);

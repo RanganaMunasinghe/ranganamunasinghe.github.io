@@ -79,7 +79,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero p.lead{max-width:430px;font-size:17px;color:rgba(251,250,247,.82)}
 .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
 .hero-stage{position:absolute;inset:0;z-index:1}
-.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:none}
+.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:none;opacity:0;transition:opacity 1s}
+canvas.drawn{opacity:1!important}
 .veil{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at var(--tx,60%) var(--ty,45%),rgba(5,7,13,0) 0,rgba(5,7,13,0) 11vmax,rgba(5,7,13,.72) 26vmax);transition:opacity .8s}
 .hero.torch-off .veil{opacity:0}
 .beam{position:absolute;z-index:4;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;border:1px solid rgba(247,227,161,.7);box-shadow:0 0 40px 10px rgba(255,236,190,.25),inset 0 0 16px rgba(255,236,190,.4);transition:opacity .4s}
@@ -119,7 +120,7 @@ section{position:relative}
 .studio{background:var(--ivory)}
 .viewer{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);background:var(--paper);border-radius:4px;overflow:hidden}
 .v-frame{position:relative;background:#f3f1ec;min-height:600px}
-.v-frame canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.v-frame canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;opacity:0;transition:opacity .8s}
 .v-frame canvas:active{cursor:grabbing}
 .v-frame.torch canvas{cursor:crosshair}
 .v-tag{position:absolute;top:18px;left:20px;display:flex;gap:10px;align-items:center;z-index:3}
@@ -309,11 +310,25 @@ footer{background:var(--ink);color:rgba(251,250,247,.6);border-top:1px solid var
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C5A746"/><stop offset=".5" stop-color="#F7E3A1"/><stop offset="1" stop-color="#E2C068"/></linearGradient></defs></svg>
 
-<script>setTimeout(function(){ if(!window.__ready){ var l=document.getElementById('loader'); if(l) l.remove(); } }, 12000);</script>
 <div class="loader" id="loader" aria-hidden="true">
   <svg viewBox="740 235 520 455"><path d="M984.59,249.42H876.19L757.7,387.21 L1000,676.5l54.08-64.56L865.98,387.36L984.59,249.42z M856.87,479.2v-76.31l175.08,209.05L1000,650.09L856.87,479.2z M947.63,266.38l-90.77,105.56V297.9l27.09-31.52H947.63z M839.91,317.62v141.33l-59.96-71.59L839.91,317.62z M1242.3,387.21 l-162.17,193.63L917.95,387.21l118.49-137.79h91.37l-7.79,16.96h-75.79L940.2,387.36l139.93,167.06l139.92-167.06l-68.2-79.32 l-112.1,133.84l-13.01-10.89l124.93-149.16L1242.3,387.21z"/></svg>
   <div class="ld-pct" id="ldPct">CUTTING LIGHT · 0%</div>
 </div>
+<script>
+// logo loader: ~2 s, independent of the 3D download, so the page is never held back
+(function(){
+  var loader=document.getElementById('loader'), done=false;
+  function finish(){ if(done) return; done=true; window.__loaderDone=true; loader.classList.add('out'); setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); },1200); dispatchEvent(new Event('kg-loader-done')); }
+  var seen=false; try{ seen=sessionStorage.getItem('kg3d')==='1'; sessionStorage.setItem('kg3d','1'); }catch(e){}
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(seen||reduce||document.documentElement.classList.contains('from-intro')){ loader.style.display='none'; window.__loaderDone=true; return; }
+  var p=loader.querySelector('path'), pct=document.getElementById('ldPct'), L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+  var t0=performance.now(), D=1400;
+  (function step(t){ var k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); p.style.strokeDashoffset=L*(1-e); pct.textContent='CUTTING LIGHT · '+Math.round(e*100)+'%';
+    if(k<1) requestAnimationFrame(step); else { p.style.transition='fill .4s'; p.style.fill='url(#goldGrad)'; setTimeout(finish,350); } })(t0);
+  setTimeout(finish,2600);
+})();
+</script>
 
 <header class="hdr" id="hdr">
   <a href="#top" class="logo" aria-label="Kulathilaka Gems home"><svg viewBox="250 220 1500 760" role="img" aria-label="Kulathilaka Gems (Pvt) Ltd"><path d="M763.24,909.31h-20.8v53.76h10.42v-15.51h10.38c13.46,0,21.5-7.26,21.5-19.4 C784.74,916.36,776.7,909.31,763.24,909.31z M774.52,928.3c0,6.14-3.86,9.25-11.5,9.25h-10.17v-18.23h10.17 C770.65,919.32,774.52,922.34,774.52,928.3z M656.77,767.47h68.62v13.63h-27.2v74.35h-14.34v-74.35h-27.08V767.47z M867.67,909.31 h11.12l-21.96,53.76h-9.06l-21.81-53.760h11.24l15.21,38.49L867.67,909.31z M918.89,909.31h42.37v10h-16v43.76h-10.43v-43.76h-15.94 V909.31z M327.33,806.26l37.23,49.19h-17.69l-29.6-38.21l-13.59,14.99v23.22h-14.33v-87.98h14.33v44.58l41.19-44.58h17.82 L327.33,806.26z M875.32,855.45h-14.34v-87.98h14.34V855.45z M446.97,767.47h14.34v51.35c0,23.15-13.92,36.99-37.22,36.99 c-23.11,0-37.46-14.17-37.46-36.99v-51.35h14.34v51.35c0,14.92,8.43,23.48,23.120,23.48c14.54,0,22.88-8.56,22.88-23.48V767.47z M600.47,767.47l-39.46,87.98h15.42l9.27-21.26h42.09l9.38,21.26h15.64l-39.34-87.98H600.47z M621.85,820.57h-30.13l14.96-34.32 L621.85,820.57z M510.25,841.83h36.47v13.62h-50.8v-87.98h14.33V841.83z M692.8,910.12c-4.98,7.63-7.72,17.91-7.72,28.95 c0,11.03,2.74,21.31,7.72,28.95l2.43,3.74h-10.69l-0.72-1.05c-5.64-8.2-8.75-19.44-8.75-31.64c0-12.2,3.11-23.44,8.75-31.64 l0.72-1.05h10.69L692.8,910.12z M810.13,767.47h14.33v87.98h-14.33v-36.82h-45.29v36.82H750.5v-87.98h14.34v37.66h45.29V767.47z M1448.02,841.83h48.46v13.62h-62.8v-87.98h61.26v13.63h-46.91v23.07h41.930v13.51h-41.93V841.83z M1217.03,767.47l-39.46,87.98 h15.42l9.26-21.26h42.1l9.38,21.26h15.64l-39.35-87.98H1217.03z M1238.4,820.57h-30.13l14.96-34.32L1238.4,820.57z M1297.35,909.31 h-22.2v53.76h21.99c15.84,0,27.79-11.55,27.79-26.88C1324.93,920.88,1313.08,909.31,1297.35,909.31z M1314.43,936.26 c0,9.58-7.31,16.81-17.01,16.81h-11.84v-33.75h11.63C1307.02,919.32,1314.43,926.6,1314.43,936.26z M926.17,841.83h36.47v13.62 h-50.81v-87.98h14.34V841.83z M1710.66,830.72c0,15-13.05,25.09-32.47,25.09c-12.2,0-24.72-5-33.5-13.38l-1.31-1.26l6.59-12.66 l2.33,2.22c7.09,6.76,17.06,10.97,26.01,10.97c10.68,0,17.060-3.93,17.06-10.52c0.04-8.09-7.2-10.67-19.02-14.2 c-12.32-3.68-27.66-8.28-27.66-26.06c0-14.24,12.52-23.8,31.16-23.8c9.8,0,20.16,3.04,27.73,8.13l1.74,1.16l-6.14,12.79l-2.31-1.49 c-6.25-4.07-14.32-6.5-21.6-6.5c-7.39,0-15.29,2.36-15.29,8.98c0,7.72,7.12,10.29,18.75,13.83 C1695.2,807.84,1710.73,812.57,1710.66,830.72z M1600.55,767.47h15.55v87.98h-13.62l-0.1-61.37l-26.4,52.58h-8.69l-26.25-52.51 v61.29h-13.87v-87.98h15.67l28.92,57.37L1600.55,767.47z M1334.69,811.47c0,17,14.31,30.84,31.91,30.84 c6.53,0,13.54-2.14,19.43-5.9v-26.41h13.27v33.75l-0.92,0.73c-8.91,7.1-21.02,11.34-32.38,11.34c-25.67,0-45.77-19.48-45.77-44.34 c0-24.8,20.31-44.23,46.24-44.23c11.84,0,23.59,4.37,32.24,12.01l1.73,1.52l-8.48,10.69l-1.92-1.71c-6.4-5.72-14.98-9-23.57-9 C1348.96,780.75,1334.69,794.53,1334.69,811.47z M1016.39,767.47l-39.46,87.98h15.42l9.26-21.26h42.09l9.39,21.26h15.64 l-39.35-87.98H1016.39z M1037.76,820.57h-30.13l14.96-34.32L1037.76,820.57z M1017.57,907.42c5.63,8.2,8.74,19.43,8.74,31.64 c0,12.21-3.110,23.44-8.74,31.64l-0.72,1.05h-10.69l2.43-3.74c4.98-7.63,7.72-17.910,7.72-28.95c0-11.03-2.74-21.31-7.72-28.95 l-2.43-3.74h10.69L1017.57,907.42z M1184.58,909.31h42.37v10h-16v43.76h-10.43v-43.76h-15.94V909.31z M1129.79,806.26l37.23,49.19 h-17.69l-29.6-38.2l-13.59,14.98v23.22h-14.33v-87.98h14.33v44.58l41.19-44.58h17.83L1129.79,806.26z M1120.58,953.07h21.46v10 h-31.89v-53.76h10.43V953.07z"/><path d="M984.59,249.42H876.19L757.7,387.21 L1000,676.5l54.08-64.56L865.98,387.36L984.59,249.42z M856.87,479.2v-76.31l175.08,209.05L1000,650.09L856.87,479.2z M947.63,266.38l-90.77,105.56V297.9l27.09-31.52H947.63z M839.91,317.62v141.33l-59.96-71.59L839.91,317.62z M1242.3,387.21 l-162.17,193.63L917.95,387.21l118.49-137.79h91.37l-7.79,16.96h-75.79L940.2,387.36l139.93,167.06l139.92-167.06l-68.2-79.32 l-112.1,133.84l-13.01-10.89l124.93-149.16L1242.3,387.21z"/></svg></a>
@@ -521,7 +536,7 @@ const dlog = m => { if (!DBG) return; if (!dbgBox) { dbgBox = document.createEle
 if (DBG) { addEventListener('error', e => dlog('ERROR ' + e.message)); addEventListener('unhandledrejection', e => dlog('REJECT ' + e.reason)); const ce = console.error; console.error = (...a) => { dlog('console.error ' + a.join(' ').slice(0, 300)); ce(...a); };
   dlog('UA ' + navigator.userAgent); dlog('WebGL2 ' + has3d + ' · screen ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio);
   try { const g = document.createElement('canvas').getContext('webgl2'), x = g && g.getExtension('WEBGL_debug_renderer_info'); if (x) dlog('GPU ' + g.getParameter(x.UNMASKED_RENDERER_WEBGL)); } catch (e) {} }
-const makeViewer = (c, opt) => { if (!has3d) return stub(); const name = c.id; try { const v = createGemViewer(c, Object.assign({ onLog: m => dlog(name + ': ' + m), onFirstFrame: () => dlog(name + ': first frame, quality ' + v.quality), onFail: why => { dlog(name + ': FAILED ' + why); console.warn('3D off:', why); document.body.classList.add('no3d'); } }, opt)); dlog(name + ': created'); return v; } catch (e) { dlog(name + ': create FAILED ' + e); document.body.classList.add('no3d'); return stub(); } };
+const makeViewer = (c, opt) => { if (!has3d) return stub(); const name = c.id; try { const v = createGemViewer(c, Object.assign({ onLog: m => dlog(name + ': ' + m), onFirstFrame: () => { c.classList.add('drawn'); dlog(name + ': first frame, quality ' + v.quality); }, onFail: why => { dlog(name + ': FAILED ' + why); console.warn('3D off:', why); document.body.classList.add('no3d'); } }, opt)); dlog(name + ': created'); return v; } catch (e) { dlog(name + ': create FAILED ' + e); document.body.classList.add('no3d'); return stub(); } };
 if (!has3d) document.body.classList.add('no3d');
 if (document.documentElement.classList.contains('from-intro')) requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.remove('from-intro'), 250));
 const fine = matchMedia('(pointer: fine)').matches;
@@ -681,22 +696,14 @@ function hdrUpdate() {
 addEventListener('scroll', hdrUpdate, { passive: true }); hdrUpdate();
 
 /* ---------- loader + motion ---------- */
-const loader = $('#loader');
+// the loader itself runs from a plain script at the top of the page (it does not wait for 3D);
+// here we only play the hero entrance once it has gone
 function intro() {
-  loader.classList.add('out'); setTimeout(() => loader.remove(), 1200);
   if (reduce || !window.gsap) return;
-  gsap.from('.hero h1 .line-mask>span', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .35 });
-  gsap.from('.hero [data-fade], .hero-meta, .torch-ui, .gem-name, .hero-pick', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .08, delay: .6 });
+  gsap.from('.hero h1 .line-mask>span', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .1 });
+  gsap.from('.hero [data-fade], .hero-meta, .torch-ui, .gem-name, .hero-pick', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .08, delay: .3 });
 }
-let seen = false; try { seen = sessionStorage.getItem('kg3d') === '1'; sessionStorage.setItem('kg3d', '1'); } catch (e) {}
-if (seen || reduce || document.documentElement.classList.contains('from-intro')) { loader.style.display = 'none'; intro(); }
-else {
-  const p = loader.querySelector('path'); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
-  const t0 = performance.now(), D = 1700;
-  (function step(t) { const k = Math.min(1, (t - t0) / D); const e = 1 - Math.pow(1 - k, 3); p.style.strokeDashoffset = L * (1 - e); $('#ldPct').textContent = 'CUTTING LIGHT · ' + Math.round(e * 100) + '%';
-    if (k < 1) requestAnimationFrame(step); else { p.style.transition = 'fill .5s'; p.style.fill = 'url(#goldGrad)'; setTimeout(intro, 450); } })(t0);
-  setTimeout(() => { if (document.body.contains(loader)) intro(); }, 4000);
-}
+if (window.__loaderDone) intro(); else addEventListener('kg-loader-done', intro, { once: true });
 
 if (!reduce && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
