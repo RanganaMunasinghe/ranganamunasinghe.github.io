@@ -41,7 +41,9 @@ export async function runIntro({ canvas, reduce, onCaption, onDone, onReady }) {
   v.setTorchPower(0);
 
   /* ---------- hand ---------- */
-  const gltf = await new GLTFLoader().loadAsync(new URL('../assets/hand-right.glb', import.meta.url).href);
+  // glTF with the buffer embedded, served as JSON (MIT-licensed WebXR generic hand)
+  const handJson = await (await fetch(new URL('../assets/hand-right.gltf.json', import.meta.url))).text();
+  const gltf = await new Promise((res, rej) => new GLTFLoader().parse(handJson, '', res, rej));
   const handScene = gltf.scene; let skinned;
   handScene.traverse(o => { if (o.isSkinnedMesh) skinned = o; });
   const skin = new THREE.MeshPhysicalMaterial({ color: '#6e4430', roughness: .55, metalness: 0, sheen: .6, sheenColor: new THREE.Color('#e08a66'), sheenRoughness: .5, clearcoat: .12, clearcoatRoughness: .5 });
