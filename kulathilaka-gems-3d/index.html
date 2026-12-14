@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="prefetch" href="collections/">
-<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script async src="./vendor/shims/es-module-shims.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <style>
 @view-transition{navigation:auto}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -66,7 +66,7 @@ setTimeout(function(){ if(!window.__introOk && !document.body.classList.contains
 <div class="hint" aria-hidden="true">Scroll to enter <span>↓</span></div>
 <div class="fallback"><div><h1>Hold Ceylon<br>to the <em>light.</em></h1><p>Certified Ceylon sapphires from Ratnapura.</p><a class="enter on" style="position:static;transform:none" href="collections/">Enter the collection</a></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="./vendor/gsap/gsap.min.js"></script>
 <script type="module">
 // phones get a pre-rendered film of the same scene (rendered at full quality, vertical framing);
 // laptops and desktops render it live in 3D

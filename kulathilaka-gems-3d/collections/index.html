@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Kulathilaka Gems (Pvt) Ltd","telephone":"+94777772334","address":{"@type":"PostalAddress","streetAddress":"No.35/1, Senanayaka Mawatha","addressLocality":"Ratnapura","addressCountry":"LK"}}</script>
-<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script async src="../vendor/shims/es-module-shims.js"></script>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.min.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
 <style>
 @view-transition{navigation:auto}
 #fromIntro{position:fixed;inset:0;z-index:400;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,#0d2d8f 0%,#061440 55%,#030a24 100%);opacity:0;transition:opacity 1.4s cubic-bezier(.25,1,.5,1)}
@@ -306,6 +306,18 @@ footer{background:var(--ink);color:rgba(251,250,247,.6);border-top:1px solid var
 </head>
 <body>
 <div id="fromIntro" aria-hidden="true"></div>
+<script>
+// lift the blue arrival cover as soon as the page is parsed (never wait for 3D)
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ document.documentElement.classList.remove('from-intro'); }, 200); });
+// ?debug: log what loads and what fails, even if the main script never runs
+(function(){ if(!/[?&]debug/.test(location.search)) return; var t0=Date.now(), box;
+  window.__dlog=function(m){ if(!box){ box=document.createElement('pre'); box.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:999;max-height:45vh;overflow:auto;background:rgba(0,0,0,.88);color:#9f9;font:11px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap'; (document.body||document.documentElement).appendChild(box);} box.textContent+=((Date.now()-t0)/1000).toFixed(1)+'s  '+m+'\n'; };
+  addEventListener('error', function(e){ var t=e.target; window.__dlog(t&&t!==window&&(t.src||t.href) ? 'LOAD FAILED '+(t.src||t.href) : 'ERROR '+(e.message||'')+' '+(e.filename||'')+':'+(e.lineno||'')); }, true);
+  addEventListener('unhandledrejection', function(e){ window.__dlog('REJECT '+(e.reason&&e.reason.message||e.reason)); });
+  document.addEventListener('DOMContentLoaded', function(){ window.__dlog('UA '+navigator.userAgent); window.__dlog('importmap '+(HTMLScriptElement.supports?HTMLScriptElement.supports('importmap'):'unknown'));
+    setTimeout(function(){ window.__dlog('main script ran: '+!!window.__ready); }, 8000); });
+})();
+</script>
 <script>try{if(sessionStorage.getItem('kgFromIntro')==='1'){document.documentElement.classList.add('from-intro');sessionStorage.removeItem('kgFromIntro');}}catch(e){}</script>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C5A746"/><stop offset=".5" stop-color="#F7E3A1"/><stop offset="1" stop-color="#E2C068"/></linearGradient></defs></svg>
@@ -519,9 +531,9 @@ footer{background:var(--ink);color:rgba(251,250,247,.6);border-top:1px solid var
 </footer>
 <a class="wa-float" href="https://wa.me/94777772334" target="_blank" rel="noopener" aria-label="WhatsApp Kulathilaka Gems"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../vendor/gsap/gsap.min.js"></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis/lenis.min.js"></script>
 <script type="module">
 import { createGemViewer, GEMS, CUTS, MODES } from '../gem3d.js';
 const $ = s => document.querySelector(s);
@@ -531,7 +543,7 @@ const stub = () => new Proxy({}, { get: (t, k) => k === 'gem' ? 'sapphire' : k =
 // ?debug shows what the 3D engine is doing on this device (for testing on phones)
 const DBG = new URLSearchParams(location.search).has('debug'), T0 = performance.now();
 let dbgBox = null;
-const dlog = m => { if (!DBG) return; if (!dbgBox) { dbgBox = document.createElement('pre'); dbgBox.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:999;max-height:45vh;overflow:auto;background:rgba(0,0,0,.85);color:#9f9;font:11px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap'; document.body.appendChild(dbgBox); }
+const dlog = m => { if (!DBG) return; if (window.__dlog) return window.__dlog(m); if (!dbgBox) { dbgBox = document.createElement('pre'); dbgBox.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:999;max-height:45vh;overflow:auto;background:rgba(0,0,0,.85);color:#9f9;font:11px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap'; document.body.appendChild(dbgBox); }
   dbgBox.textContent += ((performance.now() - T0) / 1000).toFixed(1) + 's  ' + m + '\n'; };
 if (DBG) { addEventListener('error', e => dlog('ERROR ' + e.message)); addEventListener('unhandledrejection', e => dlog('REJECT ' + e.reason)); const ce = console.error; console.error = (...a) => { dlog('console.error ' + a.join(' ').slice(0, 300)); ce(...a); };
   dlog('UA ' + navigator.userAgent); dlog('WebGL2 ' + has3d + ' · screen ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio);
