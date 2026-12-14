@@ -125,7 +125,7 @@ vec4 plane(int i){ return texelFetch(uPlanes, ivec2(i, 0), 0); }
 
 float exitPlane(vec3 p, vec3 d, out vec3 n, out int id){
   float t = 1e6; n = vec3(0., 1., 0.); id = 0;
-  for (int i = 0; i < 256; i++) {
+  for (int i = 0; i < NPMAX; i++) {
     if (i >= uNP) break;
     vec4 pl = plane(i); float dn = dot(pl.xyz, d);
     if (dn > 1e-5) { float ti = (pl.w - dot(pl.xyz, p)) / dn; if (ti < t) { t = ti; n = pl.xyz; id = i; } }
@@ -134,7 +134,7 @@ float exitPlane(vec3 p, vec3 d, out vec3 n, out int id){
 }
 vec2 slab(vec3 o, vec3 d, out int idIn, out int idOut){
   float tn = -1e6, tf = 1e6; idIn = 0; idOut = 0;
-  for (int i = 0; i < 256; i++) {
+  for (int i = 0; i < NPMAX; i++) {
     if (i >= uNP) break;
     vec4 pl = plane(i); float dn = dot(pl.xyz, d), s = pl.w - dot(pl.xyz, o);
     if (abs(dn) < 1e-6) { if (s < 0.) return vec2(1., -1.); continue; }
@@ -207,30 +207,31 @@ const GEM_FRAG = /* glsl */`
 precision highp float;
 ${COMMON}
 uniform vec3 uCamObj; uniform mat3 uObjToWorld; uniform vec3 uTorchObj;
-uniform float uIor, uDisp; uniform int uBounces; uniform int uRGB;
+uniform float uIor, uDisp;
 varying vec3 vPos; varying vec3 vN;
 
 vec3 Lw(vec3 dObj){ return env(normalize(uObjToWorld * dObj)); }
 
 vec3 traceInside(vec3 p, vec3 d, float ior){
   vec3 thr = vec3(1.), acc = vec3(0.);
-  for (int b = 0; b < 8; b++) {
-    if (b >= uBounces) break;
+  for (int b = 0; b < BOUNCES; b++) {
     vec3 n; int id; float t = exitPlane(p, d, n, id);
     vec3 q = p + d * t;
     vec3 sig = mix(uSigO, uSigE, d.y * d.y) * zoning(.5 * (p + q));
+    #if SILK_STEPS > 0
     if (b < 2 && (uSilk > 0. || uFluor > 0.)) {
       vec3 lightIn = uTorchCol * uTorchI * 1.2 + vec3(uRing * 1.6 + uBack * .6 + uDome * .06 + uStudio * .08);
       float ph = .35 + .65 * pow(max(dot(-d, uTorchObj), 0.), 3.);
       vec3 sc = vec3(0.);
-      for (int k = 0; k < 5; k++) {
-        float s = (float(k) + .5) / 5. * t; vec3 x = p + d * s;
+      for (int k = 0; k < SILK_STEPS; k++) {
+        float s = (float(k) + .5) / float(SILK_STEPS) * t; vec3 x = p + d * s;
         vec3 a = exp(-sig * s);
         sc += a * (uSilk * silkDensity(x) * ph * .9 * lightIn
                  + uFluor * vec3(1., .05, .03) * (uTorchI * uTorchCol.b * .9 + uStudio * .12 + uDome * .1 + uBack * .3));
       }
-      acc += thr * sc * (t / 5.) * .6;
+      acc += thr * sc * (t / float(SILK_STEPS)) * .6;
     }
+    #endif
     thr *= exp(-sig * t);
     vec3 rd = refract(d, -n, ior);
     float F = dot(rd, rd) < 1e-6 ? 1. : fresnel(dot(d, n), ior, 1.);
@@ -251,10 +252,12 @@ void main(){
   vec3 v = normalize(vPos - uCamObj);
   vec3 n = normalize(vN);
   vec3 col;
-  if (uRGB == 1) {
+  #if RGB == 1
     float h = uDisp * .5;
     col = vec3(shade(v, n, uIor - h).r, shade(v, n, uIor).g, shade(v, n, uIor + h).b);
-  } else col = shade(v, n, uIor);
+  #else
+    col = shade(v, n, uIor);
+  #endif
   gl_FragColor = vec4(col, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -300,10 +303,15 @@ export function createGemViewer(canvas, opts = {}) {
   const isMobile = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!o.snapshots, powerPreference: 'high-performance' });
   if (!renderer.capabilities.isWebGL2) throw new Error('WebGL2 required');
-  let dprCap = isMobile ? 1.25 : 1.75;
+  let dprCap = isMobile ? 1 : 1.75;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, dprCap));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  // report failure to the page so it can fall back instead of hanging
+  const fail = why => { if (failed) return; failed = true; running = false; o.onFail && o.onFail(why); };
+  let failed = false, firstFrame = false;
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('context lost'); });
+  renderer.debug.onShaderError = (gl, prog, vs, fs) => fail('shader: ' + (gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog) || '').slice(0, 200));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(o.fov, 1, .1, 100);
   camera.position.set(0, 1.55, o.distance); camera.lookAt(0, 0, 0);
@@ -318,13 +326,13 @@ export function createGemViewer(canvas, opts = {}) {
   };
   const gemMat = new THREE.ShaderMaterial({ vertexShader: GEM_VERT, fragmentShader: GEM_FRAG,
     uniforms: Object.assign({}, U, { uCamObj: { value: new THREE.Vector3() }, uObjToWorld: { value: new THREE.Matrix3() }, uTorchObj: { value: new THREE.Vector3() },
-      uIor: { value: 1.766 }, uDisp: { value: .018 }, uBounces: { value: 6 }, uRGB: { value: 1 } }) });
+      uIor: { value: 1.766 }, uDisp: { value: .018 } }), defines: { NPMAX: 160, RGB: 0, BOUNCES: 4, SILK_STEPS: 2 } });
   const recvUniforms = () => Object.assign({}, U, { uWorldToObj: { value: new THREE.Matrix4() }, uTorchPos: { value: new THREE.Vector3() }, uBeamAxis: { value: new THREE.Vector3() },
     uCone: { value: new THREE.Vector2() }, uBg: { value: new THREE.Color() }, uN: { value: new THREE.Vector3(0, 1, 0) }, uFloorI: { value: 1 }, uContact: { value: 1 }, uIor: { value: 1.766 }, uWall: { value: 0 } });
-  const floorMat = new THREE.ShaderMaterial({ vertexShader: RECV_VERT, fragmentShader: RECV_FRAG, uniforms: recvUniforms() });
+  const floorMat = new THREE.ShaderMaterial({ vertexShader: RECV_VERT, fragmentShader: RECV_FRAG, uniforms: recvUniforms(), defines: { NPMAX: 160 } });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = -.97; if (o.floor !== false) scene.add(floor);
   const receivers = [floorMat];
-  if (o.wall) { const wm = new THREE.ShaderMaterial({ vertexShader: RECV_VERT, fragmentShader: RECV_FRAG, uniforms: recvUniforms() });
+  if (o.wall) { const wm = new THREE.ShaderMaterial({ vertexShader: RECV_VERT, fragmentShader: RECV_FRAG, uniforms: recvUniforms(), defines: { NPMAX: 160 } });
     wm.uniforms.uN.value.set(0, 0, 1); wm.uniforms.uWall.value = 1; wm.uniforms.uContact.value = 0;
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), wm); wall.position.set(0, 0, -3.4); scene.add(wall); receivers.push(wm); }
 
@@ -408,7 +416,8 @@ export function createGemViewer(canvas, opts = {}) {
 
   // quality 2: dispersion (3 traces) + 6 bounces · 1: one trace, 5 bounces · 0: 3 bounces, DPR 1
   let q = o.quality === 'auto' ? (isMobile ? 1 : 2) : o.quality;
-  function applyQuality() { gemMat.uniforms.uRGB.value = q >= 2 ? 1 : 0; gemMat.uniforms.uBounces.value = q >= 2 ? 6 : q === 1 ? 5 : 3; }
+  // quality is compiled into the shader: 2 = dispersion, 6 bounces, silk · 1 = 4 bounces, light silk · 0 = 3 bounces
+  function applyQuality() { gemMat.defines = { NPMAX: 160, RGB: q >= 2 ? 1 : 0, BOUNCES: q >= 2 ? 6 : q === 1 ? 4 : 3, SILK_STEPS: q >= 2 ? 5 : q === 1 ? 2 : 0 }; gemMat.needsUpdate = true; }
   applyQuality();
   let slowFrames = 0;
 
@@ -487,6 +496,7 @@ export function createGemViewer(canvas, opts = {}) {
     if (o.tilt) { tilt.lerp(tiltT.set(torch.aimX, torch.aimY), .04); gemGroup.rotation.x = -tilt.y * .18; gemGroup.rotation.z = tilt.x * .08; }
     updateUniforms(dt);
     render();
+    if (!firstFrame) { firstFrame = true; o.onFirstFrame && o.onFirstFrame(); }
     if (o.quality === 'auto') {
       if (frameAvg > 30) { if (++slowFrames > 120 && q > 0) { q--; applyQuality(); slowFrames = 0; if (q === 0) { dprCap = 1; renderer.setPixelRatio(1); resize(); } } }
       else slowFrames = Math.max(0, slowFrames - 1);

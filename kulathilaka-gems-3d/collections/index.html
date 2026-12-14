@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Kulathilaka Gems (Pvt) Ltd","telephone":"+94777772334","address":{"@type":"PostalAddress","streetAddress":"No.35/1, Senanayaka Mawatha","addressLocality":"Ratnapura","addressCountry":"LK"}}</script>
+<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 @view-transition{navigation:auto}
@@ -308,6 +309,7 @@ footer{background:var(--ink);color:rgba(251,250,247,.6);border-top:1px solid var
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C5A746"/><stop offset=".5" stop-color="#F7E3A1"/><stop offset="1" stop-color="#E2C068"/></linearGradient></defs></svg>
 
+<script>setTimeout(function(){ if(!window.__ready){ var l=document.getElementById('loader'); if(l) l.remove(); document.body.classList.add("no3d"); } }, 20000);</script>
 <div class="loader" id="loader" aria-hidden="true">
   <svg viewBox="740 235 520 455"><path d="M984.59,249.42H876.19L757.7,387.21 L1000,676.5l54.08-64.56L865.98,387.36L984.59,249.42z M856.87,479.2v-76.31l175.08,209.05L1000,650.09L856.87,479.2z M947.63,266.38l-90.77,105.56V297.9l27.09-31.52H947.63z M839.91,317.62v141.33l-59.96-71.59L839.91,317.62z M1242.3,387.21 l-162.17,193.63L917.95,387.21l118.49-137.79h91.37l-7.79,16.96h-75.79L940.2,387.36l139.93,167.06l139.92-167.06l-68.2-79.32 l-112.1,133.84l-13.01-10.89l124.93-149.16L1242.3,387.21z"/></svg>
   <div class="ld-pct" id="ldPct">CUTTING LIGHT · 0%</div>
@@ -511,7 +513,7 @@ const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const has3d = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
 const stub = () => new Proxy({}, { get: (t, k) => k === 'gem' ? 'sapphire' : k === 'cut' ? 'oval' : k === 'mode' ? 'studio' : k === 'torchState' ? { az: 0, el: .5 } : k === 'playing' || k === 'torch' ? false : () => '' });
-const makeViewer = (c, opt) => { if (!has3d) return stub(); try { return createGemViewer(c, opt); } catch (e) { document.body.classList.add('no3d'); return stub(); } };
+const makeViewer = (c, opt) => { if (!has3d) return stub(); try { return createGemViewer(c, Object.assign({ onFail: why => { console.warn('3D off:', why); document.body.classList.add('no3d'); } }, opt)); } catch (e) { document.body.classList.add('no3d'); return stub(); } };
 if (!has3d) document.body.classList.add('no3d');
 if (document.documentElement.classList.contains('from-intro')) requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.remove('from-intro'), 250));
 const fine = matchMedia('(pointer: fine)').matches;

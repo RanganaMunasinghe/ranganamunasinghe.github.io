@@ -29,15 +29,16 @@ function beamMaterial(color, softness) {
       }` });
 }
 
-export async function runIntro({ canvas, reduce, onCaption, onDone, onReady }) {
+export async function runIntro({ canvas, reduce, onCaption, onDone, onReady, onFail, onFirstFrame }) {
+  const mobile = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
   const portrait = () => innerWidth / innerHeight < .9;
   const S = { hand: 0, torch: 0, blue: 0, expand: 0, cam: 0, flicker: 1 };
   let ready = false, finished = false;
   const camPos = new THREE.Vector3(), look = new THREE.Vector3();
   const v = createGemViewer(canvas, { gem: 'sapphire', cut: 'oval', controls: false, spin: false, floor: false, mode: 'torch', dark: true, darkBg: '#020308',
-    manualCam: true, sweep: false, fov: 26, bloom: true, distance: 20, onFrame: (dt, now) => { if (ready) frame(dt, now); } });
+    manualCam: true, sweep: false, fov: 26, bloom: true, distance: 20, onFail, onFirstFrame, onFrame: (dt, now) => { if (ready) frame(dt, now); } });
   const { scene, camera, renderer, gemGroup } = v;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = !mobile; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   v.setTorchPower(0);
 
   /* ---------- hand ---------- */
@@ -112,7 +113,7 @@ export async function runIntro({ canvas, reduce, onCaption, onDone, onReady }) {
   white.renderOrder = blueBeam.renderOrder = 5; scene.add(white, blueBeam);
 
   // dust in the air, lit only where a beam passes
-  const N = portrait() ? 260 : 520, dp = new Float32Array(N * 3), seed = new Float32Array(N);
+  const N = mobile ? 180 : 520, dp = new Float32Array(N * 3), seed = new Float32Array(N);
   for (let i = 0; i < N; i++) { const t = Math.random() * 1.4 - .35, rr = Math.sqrt(Math.random()) * 2.4;
     const p = lensPos.clone().lerp(toGem.clone().multiplyScalar(18), t); const a = Math.random() * 6.283;
     const o1 = new THREE.Vector3().crossVectors(toGem, up).normalize(), o2 = new THREE.Vector3().crossVectors(toGem, o1);

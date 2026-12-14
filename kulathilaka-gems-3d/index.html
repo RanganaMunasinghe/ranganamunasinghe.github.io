@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="prefetch" href="collections/">
+<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 @view-transition{navigation:auto}
@@ -41,6 +42,10 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C5A746"/><stop offset=".5" stop-color="#F7E3A1"/><stop offset="1" stop-color="#E2C068"/></linearGradient></defs></svg>
+<script>
+// safety net: if 3D has not drawn a frame after 12 s (old browser, GPU trouble), show the simple version
+setTimeout(function(){ if(!window.__introOk){ document.body.classList.add('no3d'); ['cover','load'].forEach(function(id){var e=document.getElementById(id); if(e) e.classList.add('off');}); } }, 12000);
+</script>
 <canvas id="c" aria-label="A hand raises a blue sapphire into a torch beam"></canvas>
 <div class="cover" id="cover"></div><div class="load" id="load">LOADING</div>
 <header class="top">
@@ -72,7 +77,8 @@ const has3d = (() => { try { return !!document.createElement('canvas').getContex
 if (!has3d) { document.body.classList.add('no3d'); $('#cover').classList.add('off'); $('#load').classList.add('off'); }
 else {
   try {
-    const intro = await runIntro({ canvas: $('#c'), reduce, onCaption: caption, onDone: go,
+    const fallback = () => { document.body.classList.add('no3d'); $('#cover').classList.add('off'); $('#load').classList.add('off'); try { window.__intro && window.__intro.timeline && window.__intro.timeline.kill(); } catch (e) {} };
+    const intro = await runIntro({ canvas: $('#c'), reduce, onCaption: caption, onDone: go, onFail: fallback, onFirstFrame: () => { window.__introOk = true; },
       onReady: () => { $('#load').classList.add('off'); $('#cover').classList.add('off'); } });
     window.__intro = intro;
     if (reduce) $('#enter').classList.add('on');
