@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection | Kulathilaka Gems, Ratnapura</title>
+<meta name="description" content="Turn a Ceylon sapphire in your hand, then hold a torch to it. Kulathilaka Gems, Ratnapura: certified blue sapphires, padparadscha, rubies, alexandrite and cat's eye, cut by our own lapidaries.">
+<meta property="og:title" content="Kulathilaka Gems | Hold Ceylon to the light">
+<meta property="og:description" content="Certified Ceylon sapphires from Ratnapura, shown in interactive 3D with a torch test.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 27 13 16 29 5 13Z' fill='%23C5A746'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Kulathilaka Gems (Pvt) Ltd","telephone":"+94777772334","address":{"@type":"PostalAddress","streetAddress":"No.35/1, Senanayaka Mawatha","addressLocality":"Ratnapura","addressCountry":"LK"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+@view-transition{navigation:auto}
+#fromIntro{position:fixed;inset:0;z-index:400;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,#0d2d8f 0%,#061440 55%,#030a24 100%);opacity:0;transition:opacity 1.4s cubic-bezier(.25,1,.5,1)}
+.from-intro #fromIntro{opacity:1}
+.no3d canvas{display:none}.no3d .hero-stage{background:radial-gradient(40% 40% at 70% 50%,#1b3aa8 0%,#060912 70%)}.no3d .v-frame::after{content:'3D needs WebGL 2. Ask us on WhatsApp for real video of any stone.';position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--muted);font-size:14px}
+:root{
+  --ink:#05070d; --ink2:#0c1020; --ivory:#f3f1ec; --paper:#fbfaf7; --text:#1a1814; --muted:#6b665c;
+  --gold:#c5a746; --gold-l:#f7e3a1; --gold-d:#8f6a28; --line:rgba(26,24,20,.14); --line-d:rgba(247,227,161,.16);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  --ease-out-expo:cubic-bezier(.19,1,.22,1); --ease-out-quart:cubic-bezier(.25,1,.5,1); --ease-in-out-quart:cubic-bezier(.76,0,.24,1);
+  --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--ivory);color:var(--text);font-size:16px;line-height:1.6;font-weight:500;overflow-x:hidden}
+img,canvas,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:8px 14px;z-index:999}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+.serif{font-family:var(--serif)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.gold-txt{background:linear-gradient(100deg,var(--gold) 0%,var(--gold-l) 45%,#e2c068 70%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.line-mask{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.line-mask>span{display:block}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;transition:clip-path 1.1s var(--ease-in-out-quart)}
+.loader svg{width:min(150px,30vw);overflow:visible}
+.loader path{fill:none;stroke:var(--gold);stroke-width:2.2}
+.loader .ld-pct{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);color:var(--gold-l);font-size:11px;letter-spacing:.3em}
+.loader.out{clip-path:inset(0 0 100% 0)}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);color:var(--paper);transition:transform .5s var(--ease-out-quart),background .4s,color .4s}
+.hdr.solid{background:rgba(5,7,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hdr.light{color:var(--text);background:rgba(243,241,236,.86)}
+.hdr.hide{transform:translateY(-100%)}
+.logo svg{height:46px;width:auto}
+.logo path{fill:url(#goldGrad)}
+.nav{display:flex;gap:34px;font-size:13px;font-weight:600;letter-spacing:.06em}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease-out-expo)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid currentColor;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;overflow:hidden;position:relative;transition:color .5s var(--ease-out-quart)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .5s var(--ease-out-quart);z-index:-1;border-radius:inherit}
+.btn:hover{color:var(--ink);border-color:var(--gold)}
+.btn:hover::before{transform:none}
+.btn.solid{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.burger{display:none;width:42px;height:42px;border:1px solid currentColor;border-radius:50%}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;margin:4px auto}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:#060912;color:var(--paper);overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+.hero-copy{position:relative;z-index:3;padding:140px 0 120px var(--pad);pointer-events:none}.hero-copy a{pointer-events:auto}
+.hero .label{color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,7.4vw,7.6rem);line-height:.92;letter-spacing:-.02em;margin:22px 0 26px}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero p.lead{max-width:430px;font-size:17px;color:rgba(251,250,247,.82)}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-stage{position:absolute;inset:0;z-index:1}
+.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:none}
+.veil{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at var(--tx,60%) var(--ty,45%),rgba(5,7,13,0) 0,rgba(5,7,13,0) 11vmax,rgba(5,7,13,.72) 26vmax);transition:opacity .8s}
+.hero.torch-off .veil{opacity:0}
+.beam{position:absolute;z-index:4;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;border:1px solid rgba(247,227,161,.7);box-shadow:0 0 40px 10px rgba(255,236,190,.25),inset 0 0 16px rgba(255,236,190,.4);transition:opacity .4s}
+.beam::after{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff6dc}
+.hero.torch-off .beam{opacity:0}
+.torch-ui{position:absolute;z-index:5;right:var(--pad);bottom:40px;display:flex;align-items:center;gap:16px;font-size:12px;color:rgba(251,250,247,.75)}
+.switch{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border:1px solid var(--line-d);border-radius:999px;background:rgba(12,16,32,.6);backdrop-filter:blur(8px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--gold-l)}
+.switch i{width:38px;height:22px;border-radius:999px;background:#2a2f44;position:relative;transition:background .4s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .45s var(--ease-out-expo)}
+.switch[aria-pressed="true"] i{background:var(--gold)}
+.switch[aria-pressed="true"] i::after{transform:translateX(16px)}
+.hero-meta{position:absolute;z-index:5;left:var(--pad);bottom:40px;display:flex;gap:40px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,250,247,.6)}
+.hero-meta b{display:block;color:var(--gold-l);font-weight:700;margin-bottom:4px}
+.gem-name{position:absolute;z-index:5;right:var(--pad);top:120px;text-align:right}
+.gem-name .serif{font-size:clamp(1.4rem,2vw,2rem);font-style:italic;color:var(--gold-l)}
+.gem-name small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,250,247,.55)}
+.hero-pick{position:absolute;z-index:5;right:var(--pad);top:190px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 0 0 3px var(--ink);transition:transform .4s var(--ease-out-expo)}
+.dot[aria-pressed="true"]{transform:scale(1.35);border-color:var(--gold-l)}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--gold-l);border-top:1px solid var(--line-d);overflow:hidden;padding:20px 0}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,2rem);font-style:italic;white-space:nowrap}
+.marquee-track span::after{content:"✦";font-style:normal;font-size:.6em;margin-left:56px;color:var(--gold);vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec-pad{padding:clamp(90px,12vw,170px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.sec-head h2,.h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.2vw,5rem);line-height:.98;letter-spacing:-.015em}
+.sec-head h2 em,.h2 em{font-style:italic;font-weight:400}
+.sec-head p{max-width:460px;color:var(--muted);justify-self:end}
+.num{font-family:var(--serif);font-style:italic;color:var(--gold-d);font-size:20px;margin-right:10px}
+
+/* studio viewer */
+.studio{background:var(--ivory)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);background:var(--paper);border-radius:4px;overflow:hidden}
+.v-frame{position:relative;background:#f3f1ec;min-height:600px}
+.v-frame canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.v-frame canvas:active{cursor:grabbing}
+.v-frame.torch canvas{cursor:crosshair}
+.v-tag{position:absolute;top:18px;left:20px;display:flex;gap:10px;align-items:center;z-index:3}
+.pill{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(251,250,247,.85)}
+.v-frame.torch .pill{background:rgba(5,7,13,.6);color:var(--gold-l);border-color:var(--line-d)}
+.v-hint{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);z-index:3;display:flex;gap:10px;align-items:center;transition:opacity .6s}
+.v-frame.torch .v-hint{color:rgba(247,227,161,.8)}
+.v-hint.gone{opacity:0}
+.v-bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(251,250,247,.92);z-index:3}
+.v-frame.torch .v-bar{background:rgba(12,16,32,.75);border-color:var(--line-d);color:var(--gold-l)}
+.v-bar button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .3s}
+.v-bar button:hover{background:rgba(197,167,70,.2)}
+.v-bar button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.v-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.v-side{border-left:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:26px}
+.v-side h3{font-family:var(--serif);font-size:34px;font-weight:500;line-height:1}
+.v-side .sub{color:var(--muted);font-size:13px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;transition:border-color .3s,background .3s}
+.chip i{width:14px;height:14px;border-radius:50%}
+.chip[aria-pressed="true"]{border-color:var(--text);background:var(--ivory)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.specs{border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.specs dt{color:var(--muted)}
+.specs dd{font-weight:600;text-align:right}
+.v-note{font-size:12px;color:var(--muted);line-height:1.5}
+.v-side .btn{justify-content:center;color:var(--text)}
+.v-frame:fullscreen{aspect-ratio:auto}
+.v-frame.dark .pill{background:rgba(5,7,13,.6);color:var(--gold-l);border-color:var(--line-d)}
+.v-frame.dark .v-bar{background:rgba(12,16,32,.75);border-color:var(--line-d);color:var(--gold-l)}
+.v-frame.dark .v-hint{color:rgba(247,227,161,.8)}
+.pad{position:absolute;left:20px;bottom:18px;z-index:4;width:104px;height:104px;border-radius:50%;border:1px solid var(--line-d);background:rgba(12,16,32,.7);backdrop-filter:blur(6px);touch-action:none;cursor:grab;opacity:0;pointer-events:none;transition:opacity .5s}
+.v-frame.torch .pad{opacity:1;pointer-events:auto}
+.pad::before,.pad::after{content:"";position:absolute;background:rgba(247,227,161,.18)}
+.pad::before{left:50%;top:10px;bottom:10px;width:1px}.pad::after{top:50%;left:10px;right:10px;height:1px}
+.pad i{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff6dc;box-shadow:0 0 18px 4px rgba(255,236,190,.55);left:50%;top:50%}
+.pad span{position:absolute;left:0;right:0;bottom:-22px;text-align:center;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,227,161,.85)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.modes .chip{justify-content:center;padding:9px 10px}
+.modes .chip:last-child{grid-column:1/-1}
+.m-note{font-size:12px;color:var(--muted);margin-top:10px;min-height:2.6em;line-height:1.45}
+.t-opts{display:none;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.t-opts.on{display:flex}
+.t-opts input[type=range]{accent-color:var(--gold-d);width:110px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{padding:6px 11px;font-size:11px;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--paper)}
+
+/* torch story */
+.torch-sec{background:var(--ink);color:var(--paper);overflow:hidden}
+.torch-sec .sec-head p{color:rgba(251,250,247,.7)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-d)}
+.step{padding:40px 36px 10px 0;border-right:1px solid var(--line-d);margin-right:36px}
+.step:last-child{border-right:0}
+.step .serif{font-size:56px;font-style:italic;color:var(--gold);line-height:1}
+.step h3{font-family:var(--serif);font-size:30px;font-weight:500;margin:18px 0 10px}
+.step p{color:rgba(251,250,247,.72);font-size:15px}
+.alex{margin-top:clamp(70px,9vw,120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line-d);border-radius:4px;overflow:hidden}
+.alex-half{padding:clamp(30px,4vw,56px);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.alex-half::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(60px);opacity:.55;right:-120px;top:-120px}
+.alex-day{background:#0c1a17}.alex-day::before{background:#2f9d78}
+.alex-night{background:#1a0a12}.alex-night::before{background:#c43a72}
+.alex-half .label{color:var(--gold-l);position:relative}
+.alex-half h3{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.6rem);font-weight:500;line-height:1;position:relative}
+.alex-half h3 em{font-style:italic}
+.alex-half p{max-width:340px;color:rgba(251,250,247,.75);position:relative}
+.alex-cta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px clamp(30px,4vw,56px);border-top:1px solid var(--line-d);flex-wrap:wrap}
+.alex-cta .btn{color:var(--gold-l)}
+
+/* collection */
+.coll-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--paper);padding:22px 22px 26px;display:flex;flex-direction:column;gap:14px;text-align:left;transition:background .4s}
+.card:hover{background:#fff}
+.card .thumb{aspect-ratio:1;background:#f3f1ec;border-radius:2px;overflow:hidden;position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out-expo)}
+.card:hover .thumb img{transform:scale(1.07) rotate(-2deg)}
+.card .thumb .ph{position:absolute;inset:0;display:grid;place-items:center}
+.card .thumb .ph i{width:38%;aspect-ratio:1;transform:rotate(45deg);border-radius:6px;opacity:.85}
+.card .k{display:flex;justify-content:space-between;align-items:baseline}
+.card h3{font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.05}
+.card .k span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.card p{font-size:13px;color:var(--muted)}
+.card .view{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:8px;align-items:center;margin-top:auto}
+.card .view::after{content:"→";transition:transform .4s var(--ease-out-expo)}
+.card:hover .view::after{transform:translateX(6px)}
+
+/* heritage */
+.heritage{background:var(--paper)}
+.her-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,100px);align-items:start}
+.her-imgs{position:relative;padding-bottom:18%}
+.her-imgs figure{overflow:hidden;border-radius:2px}
+.her-imgs .f1{width:78%}
+.her-imgs .f2{position:absolute;width:52%;right:0;bottom:0;border:10px solid var(--paper)}
+.her-imgs img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.her-imgs .f2 img{aspect-ratio:1}
+.her-copy .big{font-family:var(--serif);font-size:clamp(1.7rem,2.8vw,2.6rem);line-height:1.18;font-weight:500;margin:26px 0 40px}
+.her-copy .big em{font-style:italic;color:var(--gold-d)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.fact{padding:26px 26px 26px 0;border-bottom:1px solid var(--line)}
+.fact:nth-child(odd){border-right:1px solid var(--line)}
+.fact:nth-child(even){padding-left:26px}
+.fact h4{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:6px}
+.fact p{font-size:14px;color:var(--muted)}
+
+/* bespoke */
+.bespoke{background:var(--ivory)}
+.bes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);background:var(--paper)}
+.bes figure{position:relative;overflow:hidden;min-height:520px}
+.bes figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bes-copy{padding:clamp(34px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.bes-copy ol{list-style:none;border-top:1px solid var(--line)}
+.bes-copy li{display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bes-copy li b{font-family:var(--serif);font-style:italic;color:var(--gold-d);font-size:20px;font-weight:500}
+
+/* enquiry */
+.enq{background:var(--ink);color:var(--paper)}
+.enq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px)}
+.enq .h2{margin:22px 0 28px}
+.enq .label{color:var(--gold)}
+.contact-list{border-top:1px solid var(--line-d)}
+.contact-list a,.contact-list div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line-d);font-size:15px}
+.contact-list span{color:rgba(251,250,247,.55);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding-top:4px}
+.contact-list a:hover b{color:var(--gold-l)}
+form{display:grid;gap:18px;align-content:start}
+.fld{display:grid;gap:8px}
+.fld label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,250,247,.6);font-weight:700}
+.fld input,.fld select,.fld textarea{background:transparent;border:0;border-bottom:1px solid rgba(247,227,161,.3);color:var(--paper);font:inherit;padding:10px 0;outline:none;transition:border-color .3s}
+.fld select option{color:var(--text)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .btn{justify-self:start;color:var(--ink);margin-top:10px}
+.form-note{font-size:12px;color:rgba(251,250,247,.5)}
+
+footer{background:var(--ink);color:rgba(251,250,247,.6);border-top:1px solid var(--line-d);padding:60px 0 30px}
+.f-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.f-top .logo svg{height:90px}
+.f-word{font-family:var(--serif);font-style:italic;font-size:clamp(2.4rem,9.4vw,10rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(247,227,161,.35);white-space:nowrap;margin:50px 0 30px;overflow:hidden}
+.f-bot{display:flex;justify-content:space-between;gap:20px;font-size:12px;flex-wrap:wrap}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .4s var(--ease-out-expo)}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:28px}
+
+.menu{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);gap:6px;clip-path:circle(0% at calc(100% - 42px) 40px);transition:clip-path .9s var(--ease-in-out-quart);visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 42px) 40px);visibility:visible}
+.menu a{font-family:var(--serif);font-size:44px;line-height:1.2}
+.menu .x{position:absolute;top:20px;right:var(--pad);width:44px;height:44px;border:1px solid var(--line-d);border-radius:50%;font-size:20px}
+
+@media (max-width:1100px){
+  .coll-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .viewer{grid-template-columns:1fr}
+  .v-side{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .f-word{white-space:normal;font-size:15vw}
+  .nav,.hdr .btn{display:none}
+  .burger{display:block}
+  .logo svg{height:38px}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .hero-copy{padding:120px var(--pad) 0}
+  .hero h1{font-size:clamp(2.8rem,13vw,4.4rem)}
+  .hero{min-height:0;display:block}.hero-stage{position:relative;inset:auto;height:66svh;min-height:420px;margin-top:-30px}
+  .gem-name{top:auto;bottom:96px;right:auto;left:var(--pad);text-align:left}
+  .hero-pick{top:auto;bottom:100px;flex-direction:row}
+  .hero-meta{display:none}
+  .torch-ui{left:var(--pad);right:var(--pad);bottom:28px;justify-content:space-between}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;margin-right:0;border-bottom:1px solid var(--line-d);padding:30px 0}
+  .alex{grid-template-columns:1fr}
+  .her-grid,.bes,.enq-grid{grid-template-columns:1fr}
+  .bes figure{min-height:340px}
+  .v-frame{aspect-ratio:4/5;min-height:0}
+  .row2{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .fact:nth-child(odd){border-right:0}
+  .fact:nth-child(even){padding-left:0}
+}
+@media (max-width:520px){.coll-grid{grid-template-columns:1fr 1fr}.card{padding:14px}.card h3{font-size:20px}.card p{display:none}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="fromIntro" aria-hidden="true"></div>
+<script>try{if(sessionStorage.getItem('kgFromIntro')==='1'){document.documentElement.classList.add('from-intro');sessionStorage.removeItem('kgFromIntro');}}catch(e){}</script>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C5A746"/><stop offset=".5" stop-color="#F7E3A1"/><stop offset="1" stop-color="#E2C068"/></linearGradient></defs></svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <svg viewBox="740 235 520 455"><path d="M984.59,249.42H876.19L757.7,387.21 L1000,676.5l54.08-64.56L865.98,387.36L984.59,249.42z M856.87,479.2v-76.31l175.08,209.05L1000,650.09L856.87,479.2z M947.63,266.38l-90.77,105.56V297.9l27.09-31.52H947.63z M839.91,317.62v141.33l-59.96-71.59L839.91,317.62z M1242.3,387.21 l-162.17,193.63L917.95,387.21l118.49-137.79h91.37l-7.79,16.96h-75.79L940.2,387.36l139.93,167.06l139.92-167.06l-68.2-79.32 l-112.1,133.84l-13.01-10.89l124.93-149.16L1242.3,387.21z"/></svg>
+  <div class="ld-pct" id="ldPct">CUTTING LIGHT · 0%</div>
+</div>
+
+<header class="hdr" id="hdr">
+  <a href="#top" class="logo" aria-label="Kulathilaka Gems home"><svg viewBox="250 220 1500 760" role="img" aria-label="Kulathilaka Gems (Pvt) Ltd"><path d="M763.24,909.31h-20.8v53.76h10.42v-15.51h10.38c13.46,0,21.5-7.26,21.5-19.4 C784.74,916.36,776.7,909.31,763.24,909.31z M774.52,928.3c0,6.14-3.86,9.25-11.5,9.25h-10.17v-18.23h10.17 C770.65,919.32,774.52,922.34,774.52,928.3z M656.77,767.47h68.62v13.63h-27.2v74.35h-14.34v-74.35h-27.08V767.47z M867.67,909.31 h11.12l-21.96,53.76h-9.06l-21.81-53.760h11.24l15.21,38.49L867.67,909.31z M918.89,909.31h42.37v10h-16v43.76h-10.43v-43.76h-15.94 V909.31z M327.33,806.26l37.23,49.19h-17.69l-29.6-38.21l-13.59,14.99v23.22h-14.33v-87.98h14.33v44.58l41.19-44.58h17.82 L327.33,806.26z M875.32,855.45h-14.34v-87.98h14.34V855.45z M446.97,767.47h14.34v51.35c0,23.15-13.92,36.99-37.22,36.99 c-23.11,0-37.46-14.17-37.46-36.99v-51.35h14.34v51.35c0,14.92,8.43,23.48,23.120,23.48c14.54,0,22.88-8.56,22.88-23.48V767.47z M600.47,767.47l-39.46,87.98h15.42l9.27-21.26h42.09l9.38,21.26h15.64l-39.34-87.98H600.47z M621.85,820.57h-30.13l14.96-34.32 L621.85,820.57z M510.25,841.83h36.47v13.62h-50.8v-87.98h14.33V841.83z M692.8,910.12c-4.98,7.63-7.72,17.91-7.72,28.95 c0,11.03,2.74,21.31,7.72,28.95l2.43,3.74h-10.69l-0.72-1.05c-5.64-8.2-8.75-19.44-8.75-31.64c0-12.2,3.11-23.44,8.75-31.64 l0.72-1.05h10.69L692.8,910.12z M810.13,767.47h14.33v87.98h-14.33v-36.82h-45.29v36.82H750.5v-87.98h14.34v37.66h45.29V767.47z M1448.02,841.83h48.46v13.62h-62.8v-87.98h61.26v13.63h-46.91v23.07h41.930v13.51h-41.93V841.83z M1217.03,767.47l-39.46,87.98 h15.42l9.26-21.26h42.1l9.38,21.26h15.64l-39.35-87.98H1217.03z M1238.4,820.57h-30.13l14.96-34.32L1238.4,820.57z M1297.35,909.31 h-22.2v53.76h21.99c15.84,0,27.79-11.55,27.79-26.88C1324.93,920.88,1313.08,909.31,1297.35,909.31z M1314.43,936.26 c0,9.58-7.31,16.81-17.01,16.81h-11.84v-33.75h11.63C1307.02,919.32,1314.43,926.6,1314.43,936.26z M926.17,841.83h36.47v13.62 h-50.81v-87.98h14.34V841.83z M1710.66,830.72c0,15-13.05,25.09-32.47,25.09c-12.2,0-24.72-5-33.5-13.38l-1.31-1.26l6.59-12.66 l2.33,2.22c7.09,6.76,17.06,10.97,26.01,10.97c10.68,0,17.060-3.93,17.06-10.52c0.04-8.09-7.2-10.67-19.02-14.2 c-12.32-3.68-27.66-8.28-27.66-26.06c0-14.24,12.52-23.8,31.16-23.8c9.8,0,20.16,3.04,27.73,8.13l1.74,1.16l-6.14,12.79l-2.31-1.49 c-6.25-4.07-14.32-6.5-21.6-6.5c-7.39,0-15.29,2.36-15.29,8.98c0,7.72,7.12,10.29,18.75,13.83 C1695.2,807.84,1710.73,812.57,1710.66,830.72z M1600.55,767.47h15.55v87.98h-13.62l-0.1-61.37l-26.4,52.58h-8.69l-26.25-52.51 v61.29h-13.87v-87.98h15.67l28.92,57.37L1600.55,767.47z M1334.69,811.47c0,17,14.31,30.84,31.91,30.84 c6.53,0,13.54-2.14,19.43-5.9v-26.41h13.27v33.75l-0.92,0.73c-8.91,7.1-21.02,11.34-32.38,11.34c-25.67,0-45.77-19.48-45.77-44.34 c0-24.8,20.31-44.23,46.24-44.23c11.84,0,23.59,4.37,32.24,12.01l1.73,1.52l-8.48,10.69l-1.92-1.71c-6.4-5.72-14.98-9-23.57-9 C1348.96,780.75,1334.69,794.53,1334.69,811.47z M1016.39,767.47l-39.46,87.98h15.42l9.26-21.26h42.09l9.39,21.26h15.64 l-39.35-87.98H1016.39z M1037.76,820.57h-30.13l14.96-34.32L1037.76,820.57z M1017.57,907.42c5.63,8.2,8.74,19.43,8.74,31.64 c0,12.21-3.110,23.44-8.74,31.64l-0.72,1.05h-10.69l2.43-3.74c4.98-7.63,7.72-17.910,7.72-28.95c0-11.03-2.74-21.31-7.72-28.95 l-2.43-3.74h10.69L1017.57,907.42z M1184.58,909.31h42.37v10h-16v43.76h-10.43v-43.76h-15.94V909.31z M1129.79,806.26l37.23,49.19 h-17.69l-29.6-38.2l-13.59,14.98v23.22h-14.33v-87.98h14.33v44.58l41.19-44.58h17.83L1129.79,806.26z M1120.58,953.07h21.46v10 h-31.89v-53.76h10.43V953.07z"/><path d="M984.59,249.42H876.19L757.7,387.21 L1000,676.5l54.08-64.56L865.98,387.36L984.59,249.42z M856.87,479.2v-76.31l175.08,209.05L1000,650.09L856.87,479.2z M947.63,266.38l-90.77,105.56V297.9l27.09-31.52H947.63z M839.91,317.62v141.33l-59.96-71.59L839.91,317.62z M1242.3,387.21 l-162.17,193.63L917.95,387.21l118.49-137.79h91.37l-7.79,16.96h-75.79L940.2,387.36l139.93,167.06l139.92-167.06l-68.2-79.32 l-112.1,133.84l-13.01-10.89l124.93-149.16L1242.3,387.21z"/></svg></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#studio">3D Studio</a><a href="#torch">Torch test</a><a href="#collection">Collection</a><a href="#heritage">Ratnapura</a><a href="#bespoke">Bespoke</a>
+  </nav>
+  <a class="btn" href="#enquire" data-magnetic>Enquire</a>
+  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="x" id="menuX" aria-label="Close menu">×</button>
+  <a href="#studio">3D Studio</a><a href="#torch">Torch test</a><a href="#collection">Collection</a><a href="#heritage">Ratnapura</a><a href="#bespoke">Bespoke</a><a href="#enquire">Enquire</a>
+</div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <div class="label">Ceylon · Ratnapura · Since generations</div>
+    <h1 data-lines><span class="line-mask"><span>Hold Ceylon</span></span><span class="line-mask"><span>to the <em class="gold-txt">light.</em></span></span></h1>
+    <p class="lead" data-fade>Every dealer in Ratnapura carries a small torch. Move yours across the stone and watch the colour wake up from inside, the same test we run before a gem leaves our office.</p>
+    <div class="hero-cta" data-fade>
+      <a class="btn solid" href="#studio" data-magnetic>Open the 3D studio</a>
+      <a class="btn" href="#collection">See the collection</a>
+    </div>
+  </div>
+  <div class="hero-stage" id="heroStage">
+    <canvas id="heroCanvas" aria-label="Interactive 3D blue sapphire lit by a torch"></canvas>
+    <div class="veil"></div>
+    <div class="beam" id="beam"></div>
+    <div class="gem-name"><small id="heroVar">Corundum · Oval</small><span class="serif" id="heroName">Royal Blue Sapphire</span></div>
+    <div class="hero-pick" id="heroPick" role="group" aria-label="Choose a gem"></div>
+  </div>
+  <div class="hero-meta"><div><b>NGJA · GIA</b>Certified reports</div><div><b>In-house</b>Lapidary cutting</div><div><b>100%</b>Ceylon authenticity</div></div>
+  <div class="torch-ui"><span id="torchHint">Move to aim the torch</span><button class="switch" id="heroTorch" aria-pressed="true"><i></i>Torch</button></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Royal blue sapphire</span><span>Padparadscha, the lotus sunset</span><span>Emerald by day, ruby by night</span><span>Cat's eye cymophane</span><span>Vivid crimson ruby</span><span>Canary golden sapphire</span>
+  <span>Royal blue sapphire</span><span>Padparadscha, the lotus sunset</span><span>Emerald by day, ruby by night</span><span>Cat's eye cymophane</span><span>Vivid crimson ruby</span><span>Canary golden sapphire</span>
+</div></div>
+
+<section class="studio sec-pad" id="studio">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-lines><span class="line-mask"><span><span class="num">01</span>Turn it in</span></span><span class="line-mask"><span><em>your hand.</em></span></span></h2>
+      <p data-fade>Drag to rotate, scroll to look closer, then switch on the torch. Pick a variety and a cut to compare how each one carries light.</p>
+    </div>
+    <div class="viewer" data-reveal>
+      <div class="v-frame" id="vFrame">
+        <canvas id="studioCanvas" aria-label="3D gem viewer. Drag to rotate."></canvas>
+        <div class="v-tag"><span class="pill">360°</span><span class="pill" id="vMode">Daylight</span></div>
+        <div class="v-hint" id="vHint"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h24M5 3 1 7l4 4M21 3l4 4-4 4"/></svg>Drag to rotate</div>
+        <div class="pad" id="pad" role="slider" aria-label="Torch direction" aria-valuetext="torch direction" tabindex="0"><i id="padKnob"></i><span>Aim torch</span></div>
+        <div class="v-bar" role="toolbar" aria-label="Viewer controls">
+          <button id="bPrev" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button id="bPlay" aria-label="Pause rotation" aria-pressed="false"><svg viewBox="0 0 24 24" id="playIco"><path d="M9 6v12M15 6v12"/></svg></button>
+          <button id="bNext" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button id="bTorch" aria-label="Torch" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9z"/><path d="M9 9h6v11a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M12 13v2"/></svg></button>
+          <button id="bFull" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <aside class="v-side">
+        <div><div class="label" style="color:var(--gold-d)" id="vVariety">Corundum</div><h3 id="vName">Royal Blue Sapphire</h3><div class="sub" id="vLine">The colour Ratnapura is known for.</div></div>
+        <div><div class="label" style="margin-bottom:10px">Variety</div><div class="chips" id="gemChips"></div></div>
+        <div><div class="label" style="margin-bottom:10px">Cut</div><div class="chips" id="cutChips"></div></div>
+        <div><div class="label" style="margin-bottom:10px">Inspection light</div><div class="chips modes" id="modeChips" role="group" aria-label="Lighting mode"></div>
+          <p class="m-note" id="mNote"></p>
+          <div class="t-opts" id="tOpts"><label>Beam <input type="range" id="beam" min="0.6" max="1.8" step="0.05" value="1" aria-label="Beam width"></label>
+            <span class="seg" role="group" aria-label="Torch colour"><button id="tLed" aria-pressed="true">LED</button><button id="tWarm" aria-pressed="false">Warm</button></span></div></div>
+        <dl class="specs">
+          <div><dt>Origin</dt><dd>Ratnapura, Sri Lanka</dd></div>
+          <div><dt>Cut</dt><dd id="sCut">Oval brilliant</dd></div>
+          <div><dt>Report</dt><dd>NGJA or GIA</dd></div>
+          <div><dt>Weight &amp; price</dt><dd>On request</dd></div>
+        </dl>
+        <a class="btn" id="vAsk" href="https://wa.me/94777772334" target="_blank" rel="noopener">Ask about this stone on WhatsApp</a>
+        <p class="v-note">A 3D illustration for colour and cut. Real 360° video of any stone in stock is sent on request.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="torch-sec sec-pad" id="torch">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-lines><span class="line-mask"><span><span class="num" style="color:var(--gold)">02</span>Why we carry</span></span><span class="line-mask"><span><em class="gold-txt">a torch.</em></span></span></h2>
+      <p data-fade>A pen torch tells a buyer more in ten seconds than any photo. Here is what we look for when the beam goes in.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-fade><div class="serif">i.</div><h3>Colour from within</h3><p>A good sapphire lights up across the whole stone, not just at the edges. Dull patches under the beam mean a window or a shallow pavilion.</p></div>
+      <div class="step" data-fade><div class="serif">ii.</div><h3>Silk and inclusions</h3><p>Fine rutile silk scatters the light into a soft glow. Cracks and cavities show up as dark lines the moment the torch touches them.</p></div>
+      <div class="step" data-fade><div class="serif">iii.</div><h3>Zoning and change</h3><p>Turn the stone in the beam to see colour bands. Alexandrite and colour-change sapphire shift hue under warm light.</p></div>
+    </div>
+    <div class="alex" data-reveal>
+      <div class="alex-half alex-day"><div class="label">Daylight</div><h3>Emerald <em>by day</em></h3><p>Under sunlight, alexandrite reads as a cool teal green.</p></div>
+      <div class="alex-half alex-night"><div class="label">Torch / incandescent</div><h3>Ruby <em>by night</em></h3><p>Under a warm torch, the same stone turns raspberry red.</p></div>
+      <div class="alex-cta"><span>See the change for yourself in the studio.</span><button class="btn" id="tryAlex">Try alexandrite under the torch</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-pad" id="collection">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-lines><span class="line-mask"><span><span class="num">03</span>The gem</span></span><span class="line-mask"><span><em>families.</em></span></span></h2>
+      <p data-fade>Tap any family to load it into the 3D studio. Current stock, sizes and reports are shared on WhatsApp.</p>
+    </div>
+    <div class="coll-grid" id="collGrid"></div>
+  </div>
+</section>
+
+<section class="heritage sec-pad" id="heritage">
+  <div class="wrap her-grid">
+    <div class="her-imgs" data-reveal>
+      <figure class="f1"><img src="../img/A.webp" alt="Blue sapphire pendant set in gold" width="900" height="1350" loading="lazy"></figure>
+      <figure class="f2"><img src="../img/E.webp" alt="Pink sapphire ring" width="900" height="900" loading="lazy"></figure>
+    </div>
+    <div class="her-copy">
+      <div class="label" style="color:var(--gold-d)"><span class="num">04</span>Ratnapura, the city of gems</div>
+      <p class="big" data-fade>Ratnapura has supplied the world's sapphires for <em>two thousand years.</em> We source rough from the pits around it and cut it here, so every stone we sell can be traced back to the gravel it came from.</p>
+      <div class="facts">
+        <div class="fact" data-fade><h4>Sourced at the pit</h4><p>Rough bought directly from Ratnapura miners, never through long chains.</p></div>
+        <div class="fact" data-fade><h4>Cut in-house</h4><p>Our lapidaries cut for life and colour first, weight second.</p></div>
+        <div class="fact" data-fade><h4>Certified</h4><p>Every significant stone comes with an NGJA or GIA report.</p></div>
+        <div class="fact" data-fade><h4>Ceylon only</h4><p>100% guaranteed Ceylon authenticity, stated on every invoice.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bespoke sec-pad" id="bespoke">
+  <div class="wrap">
+    <div class="bes" data-reveal>
+      <figure><img src="../img/C.webp" alt="Sapphire earrings resting on a leaf" width="900" height="1350" loading="lazy"></figure>
+      <div class="bes-copy">
+        <div class="label" style="color:var(--gold-d)"><span class="num">05</span>Bespoke cutting</div>
+        <h2 class="h2">Bring us rough. <em>Leave with a gem.</em></h2>
+        <p style="color:var(--muted)">Have a stone of your own, or a size you can't find? We source and cut to your brief.</p>
+        <ol>
+          <li><b>i.</b>Tell us the colour, size and setting you have in mind.</li>
+          <li><b>ii.</b>We select rough and send you photos and video under torch and daylight.</li>
+          <li><b>iii.</b>Our lapidary cuts, polishes and sends it for certification.</li>
+        </ol>
+        <a class="btn" href="#enquire" style="align-self:flex-start">Start a bespoke order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="enq sec-pad" id="enquire">
+  <div class="wrap enq-grid">
+    <div>
+      <div class="label"><span class="num" style="color:var(--gold)">06</span>Enquire</div>
+      <h2 class="h2">Ask for a stone. <em class="gold-txt">We'll send video.</em></h2>
+      <div class="contact-list">
+        <a href="https://wa.me/94777772334" target="_blank" rel="noopener"><span>WhatsApp</span><b>+94 77 777 2334</b></a>
+        <a href="tel:+94777772334"><span>Call</span><b>+94 77 777 2334</b></a>
+        <div><span>Visit</span><b style="text-align:right">No.35/1, Senanayaka Mawatha,<br>Ratnapura, Sri Lanka</b></div>
+      </div>
+    </div>
+    <form id="enqForm" novalidate>
+      <div class="row2">
+        <div class="fld"><label for="fName">Your name</label><input id="fName" required autocomplete="name"></div>
+        <div class="fld"><label for="fCountry">Country</label><input id="fCountry" autocomplete="country-name"></div>
+      </div>
+      <div class="fld"><label for="fGem">Gem</label><select id="fGem"></select></div>
+      <div class="row2">
+        <div class="fld"><label for="fSize">Size (carats)</label><input id="fSize" placeholder="e.g. 2 to 3 ct"></div>
+        <div class="fld"><label for="fUse">For</label><select id="fUse"><option>Loose stone</option><option>Ring</option><option>Pendant</option><option>Earrings</option><option>Investment</option></select></div>
+      </div>
+      <div class="fld"><label for="fMsg">Anything else</label><textarea id="fMsg" rows="3"></textarea></div>
+      <button class="btn solid" type="submit">Send on WhatsApp</button>
+      <p class="form-note">Opens WhatsApp with your message filled in. Nothing is stored on this site.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <a href="#top" class="logo" aria-label="Kulathilaka Gems"><svg viewBox="250 220 1500 760"><path d="M763.24,909.31h-20.8v53.76h10.42v-15.51h10.38c13.46,0,21.5-7.26,21.5-19.4 C784.74,916.36,776.7,909.31,763.24,909.31z M774.52,928.3c0,6.14-3.86,9.25-11.5,9.25h-10.17v-18.23h10.17 C770.65,919.32,774.52,922.34,774.52,928.3z M656.77,767.47h68.62v13.63h-27.2v74.35h-14.34v-74.35h-27.08V767.47z M867.67,909.31 h11.12l-21.96,53.76h-9.06l-21.81-53.760h11.24l15.21,38.49L867.67,909.31z M918.89,909.31h42.37v10h-16v43.76h-10.43v-43.76h-15.94 V909.31z M327.33,806.26l37.23,49.19h-17.69l-29.6-38.21l-13.59,14.99v23.22h-14.33v-87.98h14.33v44.58l41.19-44.58h17.82 L327.33,806.26z M875.32,855.45h-14.34v-87.98h14.34V855.45z M446.97,767.47h14.34v51.35c0,23.15-13.92,36.99-37.22,36.99 c-23.11,0-37.46-14.17-37.46-36.99v-51.35h14.34v51.35c0,14.92,8.43,23.48,23.120,23.48c14.54,0,22.88-8.56,22.88-23.48V767.47z M600.47,767.47l-39.46,87.98h15.42l9.27-21.26h42.09l9.38,21.26h15.64l-39.34-87.98H600.47z M621.85,820.57h-30.13l14.96-34.32 L621.85,820.57z M510.25,841.83h36.47v13.62h-50.8v-87.98h14.33V841.83z M692.8,910.12c-4.98,7.63-7.72,17.91-7.72,28.95 c0,11.03,2.74,21.31,7.72,28.95l2.43,3.74h-10.69l-0.72-1.05c-5.64-8.2-8.75-19.44-8.75-31.64c0-12.2,3.11-23.44,8.75-31.64 l0.72-1.05h10.69L692.8,910.12z M810.13,767.47h14.33v87.98h-14.33v-36.82h-45.29v36.82H750.5v-87.98h14.34v37.66h45.29V767.47z M1448.02,841.83h48.46v13.62h-62.8v-87.98h61.26v13.63h-46.91v23.07h41.930v13.51h-41.93V841.83z M1217.03,767.47l-39.46,87.98 h15.42l9.26-21.26h42.1l9.38,21.26h15.64l-39.35-87.98H1217.03z M1238.4,820.57h-30.13l14.96-34.32L1238.4,820.57z M1297.35,909.31 h-22.2v53.76h21.99c15.84,0,27.79-11.55,27.79-26.88C1324.93,920.88,1313.08,909.31,1297.35,909.31z M1314.43,936.26 c0,9.58-7.31,16.81-17.01,16.81h-11.84v-33.75h11.63C1307.02,919.32,1314.43,926.6,1314.43,936.26z M926.17,841.83h36.47v13.62 h-50.81v-87.98h14.34V841.83z M1710.66,830.72c0,15-13.05,25.09-32.47,25.09c-12.2,0-24.72-5-33.5-13.38l-1.31-1.26l6.59-12.66 l2.33,2.22c7.09,6.76,17.06,10.97,26.01,10.97c10.68,0,17.060-3.93,17.06-10.52c0.04-8.09-7.2-10.67-19.02-14.2 c-12.32-3.68-27.66-8.28-27.66-26.06c0-14.24,12.52-23.8,31.16-23.8c9.8,0,20.16,3.04,27.73,8.13l1.74,1.16l-6.14,12.79l-2.31-1.49 c-6.25-4.07-14.32-6.5-21.6-6.5c-7.39,0-15.29,2.36-15.29,8.98c0,7.72,7.12,10.29,18.75,13.83 C1695.2,807.84,1710.73,812.57,1710.66,830.72z M1600.55,767.47h15.55v87.98h-13.62l-0.1-61.37l-26.4,52.58h-8.69l-26.25-52.51 v61.29h-13.87v-87.98h15.67l28.92,57.37L1600.55,767.47z M1334.69,811.47c0,17,14.31,30.84,31.91,30.84 c6.53,0,13.54-2.14,19.43-5.9v-26.41h13.27v33.75l-0.92,0.73c-8.91,7.1-21.02,11.34-32.38,11.34c-25.67,0-45.77-19.48-45.77-44.34 c0-24.8,20.31-44.23,46.24-44.23c11.84,0,23.59,4.37,32.24,12.01l1.73,1.52l-8.48,10.69l-1.92-1.71c-6.4-5.72-14.98-9-23.57-9 C1348.96,780.75,1334.69,794.53,1334.69,811.47z M1016.39,767.47l-39.46,87.98h15.42l9.26-21.26h42.09l9.39,21.26h15.64 l-39.35-87.98H1016.39z M1037.76,820.57h-30.13l14.96-34.32L1037.76,820.57z M1017.57,907.42c5.63,8.2,8.74,19.43,8.74,31.64 c0,12.21-3.110,23.44-8.74,31.64l-0.72,1.05h-10.69l2.43-3.74c4.98-7.63,7.72-17.910,7.72-28.95c0-11.03-2.74-21.31-7.72-28.95 l-2.43-3.74h10.69L1017.57,907.42z M1184.58,909.31h42.37v10h-16v43.76h-10.43v-43.76h-15.94V909.31z M1129.79,806.26l37.23,49.19 h-17.69l-29.6-38.2l-13.59,14.98v23.22h-14.33v-87.98h14.33v44.58l41.19-44.58h17.83L1129.79,806.26z M1120.58,953.07h21.46v10 h-31.89v-53.76h10.43V953.07z"/><path d="M984.59,249.42H876.19L757.7,387.21 L1000,676.5l54.08-64.56L865.98,387.36L984.59,249.42z M856.87,479.2v-76.31l175.08,209.05L1000,650.09L856.87,479.2z M947.63,266.38l-90.77,105.56V297.9l27.09-31.52H947.63z M839.91,317.62v141.33l-59.96-71.59L839.91,317.62z M1242.3,387.21 l-162.17,193.63L917.95,387.21l118.49-137.79h91.37l-7.79,16.96h-75.79L940.2,387.36l139.93,167.06l139.92-167.06l-68.2-79.32 l-112.1,133.84l-13.01-10.89l124.93-149.16L1242.3,387.21z"/></svg></a>
+      <nav class="nav" aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:24px"><a href="#studio">3D Studio</a><a href="#collection">Collection</a><a href="#bespoke">Bespoke</a><a href="#enquire">Enquire</a></nav>
+    </div>
+    <div class="f-word" id="fWord">Treasures of Ceylon</div>
+    <div class="f-bot"><span>© <span id="yr">2026</span> Kulathilaka Gems (Pvt) Ltd · Ratnapura</span><span><a href="../" id="replay" style="text-decoration:underline">Replay the intro</a> · Gems shown in 3D are illustrations of colour and cut.</span></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/94777772334" target="_blank" rel="noopener" aria-label="WhatsApp Kulathilaka Gems"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module">
+import { createGemViewer, GEMS, CUTS, MODES } from '../gem3d.js';
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const has3d = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
+const stub = () => new Proxy({}, { get: (t, k) => k === 'gem' ? 'sapphire' : k === 'cut' ? 'oval' : k === 'mode' ? 'studio' : k === 'torchState' ? { az: 0, el: .5 } : k === 'playing' || k === 'torch' ? false : () => '' });
+const makeViewer = (c, opt) => { if (!has3d) return stub(); try { return createGemViewer(c, opt); } catch (e) { document.body.classList.add('no3d'); return stub(); } };
+if (!has3d) document.body.classList.add('no3d');
+if (document.documentElement.classList.contains('from-intro')) requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.remove('from-intro'), 250));
+const fine = matchMedia('(pointer: fine)').matches;
+const WA = 'https://wa.me/94777772334';
+const openLink = url => { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
+$('#yr').textContent = new Date().getFullYear();
+if (!/github\.io$|localhost$/.test(location.hostname)) $('#replay').setAttribute('href', '../index.html');
+
+const LINES = {
+  sapphire: 'The colour Ratnapura is known for.', cornflower: 'Lighter, livelier blue. Bright even in shade.',
+  padparadscha: 'The lotus sunset of Ceylon. Pink and orange in one stone.', ruby: 'Vivid crimson, glowing under warm light.',
+  alexandrite: 'Emerald by day, ruby by night.', yellow: 'Canary golden brilliance.', catseye: 'Cymophane, with a single silver line of light.'
+};
+const CUTNAME = { oval: 'Oval brilliant', cushion: 'Cushion brilliant', round: 'Round brilliant' };
+
+/* ---------- hero viewer + torch ---------- */
+const stage = $('#heroStage'), hero = $('.hero'), beam = $('#beam');
+const heroV = makeViewer($('#heroCanvas'), { gem: 'sapphire', cut: 'oval', controls: false, floor: false, torch: true, dark: true, darkBg: '#060912', tilt: true, distance: 5, fit: 2.3, shiftX: .2 });
+let bx = 0, by = 0, tx = 0, ty = 0, moved = false;
+function aim(cx, cy) {
+  const r = stage.getBoundingClientRect();
+  tx = cx - r.left; ty = cy - r.top; moved = true;
+  heroV.setPointer(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+}
+const tArea = matchMedia('(max-width:860px)').matches ? stage : hero;
+tArea.addEventListener('pointermove', e => aim(e.clientX, e.clientY));
+tArea.addEventListener('pointerdown', e => aim(e.clientX, e.clientY));
+tArea.addEventListener('pointerleave', () => { heroV.releasePointer(); moved = false; });
+(function beamLoop() {
+  requestAnimationFrame(beamLoop);
+  if (!moved) { const r = stage.getBoundingClientRect(), t = performance.now() / 1000 * .7, cx = r.width / r.height > 1.1 ? .7 : .5; tx = r.width * (cx + Math.cos(t) * .15); ty = r.height * (.5 - Math.sin(t * 1.3) * .15); }
+  bx += (tx - bx) * .18; by += (ty - by) * .18;
+  beam.style.transform = `translate(${bx}px,${by}px)`;
+  stage.style.setProperty('--tx', bx + 'px'); stage.style.setProperty('--ty', by + 'px');
+})();
+const heroGems = ['sapphire', 'padparadscha', 'ruby', 'alexandrite', 'yellow'];
+heroGems.forEach((k, i) => {
+  const b = document.createElement('button'); b.className = 'dot'; b.style.background = GEMS[k].color; b.setAttribute('aria-label', GEMS[k].name); b.setAttribute('aria-pressed', i === 0);
+  b.onclick = () => { heroV.setGem(k); $('#heroName').textContent = GEMS[k].name; $('#heroVar').textContent = GEMS[k].variety + ' · ' + (k === 'alexandrite' ? 'Round' : 'Oval');
+    if (k === 'alexandrite') heroV.setCut('round'); else heroV.setCut('oval');
+    document.querySelectorAll('#heroPick .dot').forEach(d => d.setAttribute('aria-pressed', d === b)); };
+  $('#heroPick').appendChild(b);
+});
+$('#heroTorch').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); heroV.setTorch(on); hero.classList.toggle('torch-off', !on); stage.querySelector('canvas').style.cursor = on ? 'none' : 'default'; $('#torchHint').textContent = on ? 'Move to aim the torch' : 'Daylight view'; };
+if (!fine) $('#torchHint').textContent = 'Touch and drag to aim the torch';
+
+/* ---------- studio viewer ---------- */
+const frame = $('#vFrame');
+const sv = makeViewer($('#studioCanvas'), { gem: 'sapphire', cut: 'oval', controls: true, autoRotate: !reduce, snapshots: true, fit: 1.7 });
+function setStudioGem(k) {
+  sv.setGem(k); const g = GEMS[k];
+  $('#vName').textContent = g.name; $('#vVariety').textContent = g.variety; $('#vLine').textContent = LINES[k];
+  $('#sCut').textContent = g.cabochon ? 'Cabochon' : CUTNAME[sv.cut];
+  document.querySelectorAll('#gemChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === k));
+  document.querySelectorAll('#cutChips .chip').forEach(c => c.disabled = !!g.cabochon);
+  $('#vAsk').href = WA + '?text=' + encodeURIComponent(`Hello Kulathilaka Gems, I'm interested in a ${g.name}. Could you share what you have in stock, with video?`);
+}
+Object.entries(GEMS).forEach(([k, g]) => {
+  const c = document.createElement('button'); c.className = 'chip'; c.dataset.k = k; c.innerHTML = `<i style="background:${g.color}"></i>${g.name.replace(' Sapphire', '')}`;
+  c.onclick = () => setStudioGem(k); $('#gemChips').appendChild(c);
+  const o = document.createElement('option'); o.textContent = g.name; $('#fGem').appendChild(o);
+});
+Object.entries(CUTS).forEach(([k, n]) => {
+  const c = document.createElement('button'); c.className = 'chip'; c.dataset.k = k; c.textContent = n; c.setAttribute('aria-pressed', k === 'oval');
+  c.onclick = () => { sv.setCut(k); $('#sCut').textContent = CUTNAME[k]; document.querySelectorAll('#cutChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); };
+  $('#cutChips').appendChild(c);
+});
+setStudioGem('sapphire');
+const setPlayIcon = () => { const p = sv.playing; $('#playIco').innerHTML = p ? '<path d="M9 6v12M15 6v12"/>' : '<path d="M8 5l11 7-11 7z"/>'; $('#bPlay').setAttribute('aria-label', p ? 'Pause rotation' : 'Play rotation'); };
+$('#bPlay').onclick = () => { sv.playing ? sv.pause() : sv.play(); setPlayIcon(); };
+$('#studioCanvas').addEventListener('pointerdown', () => { $('#vHint').classList.add('gone'); setTimeout(setPlayIcon, 50); });
+$('#bPrev').onclick = () => sv.step(-1); $('#bNext').onclick = () => sv.step(1);
+function setLight(m) {
+  sv.setMode(m); const dark = m !== 'studio' && m !== 'diffused';
+  frame.classList.toggle('torch', m === 'torch'); frame.classList.toggle('dark', dark);
+  $('#bTorch').setAttribute('aria-pressed', m === 'torch'); $('#vMode').textContent = MODES[m].label; $('#mNote').textContent = MODES[m].note;
+  $('#tOpts').classList.toggle('on', m === 'torch');
+  document.querySelectorAll('#modeChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.m === m));
+  $('#vHint').lastChild.textContent = m === 'torch' ? 'Drag to rotate · aim with the pad' : 'Drag to rotate'; $('#vHint').classList.remove('gone');
+}
+const studioTorch = on => setLight(on ? 'torch' : 'studio');
+Object.entries(MODES).forEach(([k, m]) => { const c = document.createElement('button'); c.className = 'chip'; c.dataset.m = k; c.textContent = m.label; c.onclick = () => setLight(k); $('#modeChips').appendChild(c); });
+setLight('studio');
+$('#bTorch').onclick = () => setLight(sv.mode === 'torch' ? 'studio' : 'torch');
+$('#beam').oninput = e => sv.setBeam(+e.target.value);
+const setWarm = w => { sv.setWarm(w); $('#tLed').setAttribute('aria-pressed', !w); $('#tWarm').setAttribute('aria-pressed', w); };
+$('#tLed').onclick = () => setWarm(false); $('#tWarm').onclick = () => setWarm(true);
+// torch pad: x = direction around the stone, y = height of the torch
+const pad = $('#pad'), knob = $('#padKnob'); let padDrag = false;
+function padSet(cx, cy) { const r = pad.getBoundingClientRect(); let x = (cx - r.left) / r.width * 2 - 1, y = -((cy - r.top) / r.height * 2 - 1); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; }
+  knob.style.left = (50 + x * 40) + '%'; knob.style.top = (50 - y * 40) + '%'; sv.setTorchDir(x * 1.5, .55 + y * .75); }
+pad.addEventListener('pointerdown', e => { padDrag = true; pad.setPointerCapture(e.pointerId); padSet(e.clientX, e.clientY); e.stopPropagation(); });
+pad.addEventListener('pointermove', e => { if (padDrag) padSet(e.clientX, e.clientY); });
+pad.addEventListener('pointerup', () => padDrag = false);
+pad.addEventListener('keydown', e => { const s = sv.torchState; const d = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (d) { e.preventDefault(); sv.setTorchDir(Math.max(-1.5, Math.min(1.5, s.az + d[0])), Math.max(-.2, Math.min(1.3, s.el + d[1]))); } });
+$('#studioCanvas').addEventListener('pointermove', e => { if (!sv.torch || e.buttons) return; const r = e.currentTarget.getBoundingClientRect(); sv.setPointer(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); });
+$('#studioCanvas').addEventListener('pointerleave', () => sv.releasePointer());
+$('#bFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : frame.requestFullscreen(); } catch (e) {} };
+const goStudio = () => { if (window.__lenis) window.__lenis.scrollTo('#studio', { offset: -20 }); else $('#studio').scrollIntoView({ behavior: 'smooth' }); };
+$('#tryAlex').onclick = () => { setStudioGem('alexandrite'); sv.setCut('round'); setLight('torch'); setWarm(true); goStudio(); };
+
+/* ---------- collection (thumbnails rendered by the studio engine) ---------- */
+const FAM = [
+  ['sapphire', 'oval', 'Blue Sapphire', 'Royal to cornflower', 'Velvet royal blues and bright cornflower tones from Ratnapura gravels.'],
+  ['padparadscha', 'cushion', 'Padparadscha', 'The lotus sunset', 'The rarest sapphire colour: pink and orange balanced in one stone.'],
+  ['ruby', 'oval', 'Ruby', 'Vivid crimson', 'Ceylon rubies, lighter and livelier than most, glowing under warm light.'],
+  ['alexandrite', 'round', 'Alexandrite', 'Emerald by day · Ruby by night', 'Colour change from teal green to raspberry red under the torch.'],
+  ['yellow', 'cushion', 'Canary Sapphire', 'Golden brilliance', 'Bright canary and golden sapphires, clean and lively.'],
+  ['catseye', 'oval', "Cat's Eye", 'Cymophane', 'Honey chrysoberyl with a sharp silver line that rolls as you turn it.'],
+  ['cornflower', 'round', 'Cornflower Sapphire', 'Lighter blue', 'A softer blue that stays bright in any light.'],
+  ['bespoke', '', 'Bespoke cutting', 'Rough to finished', 'Bring your own rough or brief. We source, cut and certify.']
+];
+FAM.forEach(([k, c, n, t, d]) => {
+  const b = document.createElement(k === 'bespoke' ? 'a' : 'button'); b.className = 'card';
+  if (k === 'bespoke') b.href = '#bespoke';
+  b.innerHTML = `<div class="thumb">${k === 'bespoke' ? '<img src="../img/B.webp" alt="Diamond and sapphire ring" loading="lazy">' : `<div class="ph"><i style="background:${GEMS[k].color}"></i></div>`}</div><div class="k"><h3>${n}</h3></div><span class="label" style="color:var(--muted);font-size:10px">${t}</span><p>${d}</p><span class="view">${k === 'bespoke' ? 'How it works' : 'View in 3D'}</span>`;
+  if (k !== 'bespoke') { b.dataset.k = k; b.dataset.c = c; b.onclick = () => { setStudioGem(k); if (!GEMS[k].cabochon) { sv.setCut(c); $('#sCut').textContent = CUTNAME[c]; document.querySelectorAll('#cutChips .chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === c)); } goStudio(); }; }
+  $('#collGrid').appendChild(b);
+});
+let snapped = false;
+function makeThumbs() {
+  if (snapped) return; snapped = true;
+  const cards = [...document.querySelectorAll('#collGrid .card[data-k]')]; let i = 0; const cur = { k: sv.gem, c: sv.cut };
+  const next = () => {
+    if (i >= cards.length) { setStudioGem(cur.k); sv.setCut(cur.c); return; }
+    const c = cards[i++];
+    try { sv.setGem(c.dataset.k); if (!GEMS[c.dataset.k].cabochon) sv.setCut(c.dataset.c); sv.renderNow(); sv.renderNow(); const url = sv.shotSquare(480); if (!url) throw 0; const img = new Image(); img.alt = GEMS[c.dataset.k].name + ' in 3D'; img.src = url; const th = c.querySelector('.thumb'); th.innerHTML = ''; th.appendChild(img); } catch (e) {}
+    setTimeout(next, 60);
+  };
+  next();
+}
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { makeThumbs(); o.disconnect(); } }, { rootMargin: '600px' }).observe($('#collGrid'));
+
+/* ---------- enquiry ---------- */
+$('#enqForm').addEventListener('submit', e => {
+  e.preventDefault(); const n = $('#fName');
+  if (!n.value.trim()) { n.focus(); n.style.borderColor = '#e06a5a'; return; }
+  const msg = `Hello Kulathilaka Gems,\nName: ${n.value.trim()}${$('#fCountry').value ? ' (' + $('#fCountry').value + ')' : ''}\nGem: ${$('#fGem').value}\nSize: ${$('#fSize').value || 'open'}\nFor: ${$('#fUse').value}\n${$('#fMsg').value}`;
+  openLink(WA + '?text=' + encodeURIComponent(msg));
+});
+
+/* ---------- menu ---------- */
+const menu = $('#menu');
+$('#burger').onclick = () => { menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); };
+const closeM = () => { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); };
+$('#menuX').onclick = closeM; menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeM));
+
+/* ---------- header ---------- */
+const hdr = $('#hdr'); let lastY = 0;
+const darkSecs = [...document.querySelectorAll('.hero,.torch-sec,.enq,footer,.marquee')];
+function hdrUpdate() {
+  const y = scrollY; hdr.classList.toggle('solid', y > 60); hdr.classList.toggle('hide', y > lastY && y > 500 && !menu.classList.contains('open')); lastY = y;
+  const probe = 40; const onDark = darkSecs.some(s => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; });
+  hdr.classList.toggle('light', !onDark && y > 60);
+}
+addEventListener('scroll', hdrUpdate, { passive: true }); hdrUpdate();
+
+/* ---------- loader + motion ---------- */
+const loader = $('#loader');
+function intro() {
+  loader.classList.add('out'); setTimeout(() => loader.remove(), 1200);
+  if (reduce || !window.gsap) return;
+  gsap.from('.hero h1 .line-mask>span', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .35 });
+  gsap.from('.hero [data-fade], .hero-meta, .torch-ui, .gem-name, .hero-pick', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .08, delay: .6 });
+}
+let seen = false; try { seen = sessionStorage.getItem('kg3d') === '1'; sessionStorage.setItem('kg3d', '1'); } catch (e) {}
+if (seen || reduce || document.documentElement.classList.contains('from-intro')) { loader.style.display = 'none'; intro(); }
+else {
+  const p = loader.querySelector('path'); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+  const t0 = performance.now(), D = 1700;
+  (function step(t) { const k = Math.min(1, (t - t0) / D); const e = 1 - Math.pow(1 - k, 3); p.style.strokeDashoffset = L * (1 - e); $('#ldPct').textContent = 'CUTTING LIGHT · ' + Math.round(e * 100) + '%';
+    if (k < 1) requestAnimationFrame(step); else { p.style.transition = 'fill .5s'; p.style.fill = 'url(#goldGrad)'; setTimeout(intro, 450); } })(t0);
+  setTimeout(() => { if (document.body.contains(loader)) intro(); }, 4000);
+}
+
+if (!reduce && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) { const lenis = new Lenis({ lerp: .085 }); window.__lenis = lenis; lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); lenis.scrollTo(id, { offset: id === '#top' ? 0 : -10 }); } })); }
+  document.querySelectorAll('section:not(.hero) [data-lines]').forEach(h => gsap.from(h.querySelectorAll('.line-mask>span'), { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: h, start: 'top 85%' } }));
+  document.querySelectorAll('section:not(.hero) [data-fade]').forEach(el => gsap.from(el, { opacity: 0, y: 30, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  document.querySelectorAll('[data-reveal]').forEach(el => gsap.fromTo(el, { clipPath: 'inset(12% 8% 12% 8%)', opacity: .2 }, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 82%' } }));
+  gsap.utils.toArray('.her-imgs img, .bes figure img').forEach(img => gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  gsap.to('.hero-copy', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.fromTo('#fWord', { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  gsap.from('.card', { opacity: 0, y: 40, duration: 1, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: '#collGrid', start: 'top 80%' } });
+}
+if (fine && window.gsap) document.querySelectorAll('[data-magnetic]').forEach(b => {
+  b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .3, duration: .4 }); });
+  b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' }));
+});
+window.__ready = true;
+</script>
+</body>
+</html>
