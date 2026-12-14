@@ -311,7 +311,8 @@ export function createGemViewer(canvas, opts = {}) {
   const fail = why => { if (failed) return; failed = true; running = false; o.onFail && o.onFail(why); };
   let failed = false, firstFrame = false;
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('context lost'); });
-  renderer.debug.onShaderError = (gl, prog, vs, fs) => fail('shader: ' + (gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog) || '').slice(0, 200));
+  let hqCompiling = false, hqBroken = false;
+  renderer.debug.onShaderError = (gl, prog, vs, fs) => { const msg = 'shader: ' + (gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog) || '').slice(0, 200); if (hqCompiling) { hqBroken = true; o.onLog && o.onLog('full-quality shader unavailable: ' + msg); return; } fail(msg); };
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(o.fov, 1, .1, 100);
   camera.position.set(0, 1.55, o.distance); camera.lookAt(0, 0, 0);
@@ -412,11 +413,16 @@ export function createGemViewer(canvas, opts = {}) {
     controls.minPolarAngle = .15; controls.maxPolarAngle = 1.62;
     controls.autoRotate = o.autoRotate; controls.autoRotateSpeed = 1.4;
     controls.addEventListener('start', () => { controls.autoRotate = false; });
+    controls.addEventListener('change', () => poke());
   }
 
   // quality 2: dispersion (3 traces) + 6 bounces · 1: one trace, 5 bounces · 0: 3 bounces, DPR 1
   let q = o.quality === 'auto' ? (isMobile ? 1 : 2) : o.quality;
   // quality is compiled into the shader: 2 = dispersion, 6 bounces, silk · 1 = 4 bounces, light silk · 0 = 3 bounces
+  // on phones: the light shader while moving, the full-quality shader for the still frame
+  const hqMat = (o.idleHQ && q < 2) ? new THREE.ShaderMaterial({ vertexShader: GEM_VERT, fragmentShader: GEM_FRAG, uniforms: gemMat.uniforms, defines: { NPMAX: 160, RGB: 1, BOUNCES: 6, SILK_STEPS: 5 } }) : null;
+  let lastAct = 0, hqReady = false, hqShown = false;
+  const poke = () => { lastAct = performance.now(); };
   function applyQuality() { gemMat.defines = { NPMAX: 160, RGB: q >= 2 ? 1 : 0, BOUNCES: q >= 2 ? 6 : q === 1 ? 4 : 3, SILK_STEPS: q >= 2 ? 5 : q === 1 ? 2 : 0 }; gemMat.needsUpdate = true; }
   applyQuality();
   let slowFrames = 0;
@@ -431,6 +437,7 @@ export function createGemViewer(canvas, opts = {}) {
     if (o.shiftX && w / h > 1.1) camera.setViewOffset(w, h, -w * o.shiftX, 0, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     if (composer) composer.setSize(w, h);
+    poke(); hqShown = false;
   }
   const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
   build();
@@ -495,8 +502,20 @@ export function createGemViewer(canvas, opts = {}) {
     if (o.onFrame) o.onFrame(dt, now);
     if (o.tilt) { tilt.lerp(tiltT.set(torch.aimX, torch.aimY), .04); gemGroup.rotation.x = -tilt.y * .18; gemGroup.rotation.z = tilt.x * .08; }
     updateUniforms(dt);
-    render();
-    if (!firstFrame) { firstFrame = true; o.onFirstFrame && o.onFirstFrame(); }
+    if (hqMat && mesh && hqReady && !hqBroken) {
+      const settling = Math.abs(cur.torch - tgt.torch) + Math.abs(cur.studio - tgt.studio) + Math.abs(cur.dome - tgt.dome) + Math.abs(cur.ring - tgt.ring) + Math.abs(cur.back - tgt.back) > .004;
+      const moving = (controls && controls.autoRotate) || now - lastAct < 450 || settling || (cur.torch > .01 && !ptrActive && o.sweep !== false);
+      if (moving) { if (mesh.material !== gemMat) mesh.material = gemMat; hqShown = false; render(); }
+      else if (!hqShown) { mesh.material = hqMat; render(); hqShown = true; }
+    } else render();
+    if (!firstFrame) {
+      firstFrame = true; o.onFirstFrame && o.onFirstFrame();
+      if (hqMat) { hqCompiling = true; const probe = new THREE.Mesh(brilliant('round').geo, hqMat);
+        Promise.resolve(renderer.compileAsync ? renderer.compileAsync(probe, camera, scene) : renderer.compile(probe, camera, scene))
+          .then(() => { hqReady = !hqBroken; o.onLog && o.onLog(hqReady ? 'full-quality still frame ready' : 'full-quality off'); })
+          .catch(e => { hqBroken = true; o.onLog && o.onLog('full-quality off: ' + e); })
+          .finally(() => { hqCompiling = false; probe.geometry.dispose(); }); }
+    }
     if (o.quality === 'auto') {
       if (frameAvg > 30) { if (++slowFrames > 120 && q > 0) { q--; applyQuality(); slowFrames = 0; if (q === 0) { dprCap = 1; renderer.setPixelRatio(1); resize(); } } }
       else slowFrames = Math.max(0, slowFrames - 1);
@@ -505,19 +524,19 @@ export function createGemViewer(canvas, opts = {}) {
   raf = requestAnimationFrame(frame);
 
   return {
-    setGem(k) { if (GEMS[k]) { gemKey = k; build(); } },
-    setCut(k) { if (CUTS[k]) { cutKey = k; if (!GEMS[gemKey].cabochon) build(); } },
-    setMode, snapLighting, get mode() { return mode; },
-    setTorch(v) { setMode(v ? 'torch' : 'studio'); if (!v) ptrActive = false; },
+    setGem(k) { if (GEMS[k]) { gemKey = k; build(); poke(); } },
+    setCut(k) { if (CUTS[k]) { cutKey = k; if (!GEMS[gemKey].cabochon) build(); poke(); } },
+    setMode(m) { setMode(m); poke(); }, snapLighting, get mode() { return mode; },
+    setTorch(v) { setMode(v ? 'torch' : 'studio'); if (!v) ptrActive = false; poke(); },
     get torch() { return mode === 'torch'; }, get gem() { return gemKey; }, get cut() { return cutKey; },
-    setPointer, setTorchDir, releasePointer() { ptrActive = false; }, holdTorch() { ptrActive = true; },
+    setPointer(x, y) { setPointer(x, y); poke(); }, setTorchDir(a, e) { setTorchDir(a, e); poke(); }, releasePointer() { ptrActive = false; poke(); }, holdTorch() { ptrActive = true; },
     get torchState() { return { az: torch.az, el: torch.el }; },
-    setBeam(w) { torch.width = w; }, setTorchPos(v) { torch.fixed = v ? v.clone() : null; torch.aimX = torch.aimY = 0; ptrActive = true; }, setTorchPower(p) { torch.power = p; },
-    get torchWorld() { return torchPos; }, get torchIntensity() { return U.uTorchI.value; }, setWarm(v) { torchWarm = v ? 1 : 0; }, get warm() { return torchWarm > .5; },
-    play() { if (controls) controls.autoRotate = true; }, pause() { if (controls) controls.autoRotate = false; },
+    setBeam(w) { torch.width = w; poke(); }, setTorchPos(v) { torch.fixed = v ? v.clone() : null; torch.aimX = torch.aimY = 0; ptrActive = true; }, setTorchPower(p) { torch.power = p; },
+    get torchWorld() { return torchPos; }, get torchIntensity() { return U.uTorchI.value; }, setWarm(v) { torchWarm = v ? 1 : 0; poke(); }, get warm() { return torchWarm > .5; },
+    play() { if (controls) controls.autoRotate = true; poke(); }, pause() { if (controls) controls.autoRotate = false; poke(); },
     get playing() { return controls ? controls.autoRotate : true; },
     step(dir) { const start = gemGroup.rotation.y; const t0 = performance.now();
-      const anim = t => { const p = Math.min(1, (t - t0) / 600); const e = 1 - Math.pow(1 - p, 3); gemGroup.rotation.y = start + dir * Math.PI / 4 * e; if (p < 1) requestAnimationFrame(anim); }; requestAnimationFrame(anim); },
+      const anim = t => { poke(); const p = Math.min(1, (t - t0) / 600); const e = 1 - Math.pow(1 - p, 3); gemGroup.rotation.y = start + dir * Math.PI / 4 * e; if (p < 1) requestAnimationFrame(anim); }; requestAnimationFrame(anim); },
     renderNow() { updateUniforms(1); render(); },
     shotSquare(size = 420) { const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d');
       const W = canvas.width, H = canvas.height, s = Math.min(W, H) * .78; x.drawImage(canvas, (W - s) / 2, (H - s) / 2 + s * .02, s, s, 0, 0, size, size); return c.toDataURL('image/webp', .86); },

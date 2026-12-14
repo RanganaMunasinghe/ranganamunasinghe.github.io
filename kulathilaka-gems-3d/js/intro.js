@@ -89,7 +89,10 @@ export async function runIntro({ canvas, reduce, onCaption, onDone, onReady, onF
   const lens = new THREE.Mesh(new THREE.CircleGeometry(.96, 48), lensMat); lens.rotation.x = -Math.PI / 2; lens.position.y = .001;
   [body, knurl].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
   torchGroup.add(body, knurl, bezel, lens);
-  const T = new THREE.Vector3().addScaledVector(right, -10.5).addScaledVector(cUp, 2.6).addScaledVector(Vh, 3.2);
+  const P0 = portrait();
+  // vertical shot: the torch comes down from the upper left so torch, stone and hand all fit a phone screen
+  const T = P0 ? new THREE.Vector3().addScaledVector(right, -4.4).addScaledVector(cUp, 7.4).addScaledVector(Vh, 2.4)
+               : new THREE.Vector3().addScaledVector(right, -10.5).addScaledVector(cUp, 2.6).addScaledVector(Vh, 3.2);
   torchGroup.position.copy(T);
   torchGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), T.clone().negate().normalize());
   const lensPos = T.clone().addScaledVector(T.clone().negate().normalize(), .05);
@@ -165,16 +168,16 @@ export async function runIntro({ canvas, reduce, onCaption, onDone, onReady, onF
   function frame(dt, now) {
     const t = now / 1000, P = portrait();
     // camera: a slow push-in with a little drift
-    const dist = THREE.MathUtils.lerp(P ? 62 : 44, P ? 48 : 31, S.cam) - S.expand * 4;
+    const dist = THREE.MathUtils.lerp(P ? 58 : 44, P ? 46 : 31, S.cam) - S.expand * 4;
     const yaw = THREE.MathUtils.lerp(-.1, .06, S.cam);
     camPos.copy(Vh).applyAxisAngle(up, yaw).multiplyScalar(dist);
     camera.position.copy(camPos); camera.up.copy(up);
-    look.set(0, 0, 0).addScaledVector(right, (P ? -1.2 : -2.6) * (1 - S.cam * .6)).addScaledVector(cUp, P ? -1.5 : 0);
+    look.set(0, 0, 0).addScaledVector(right, (P ? .9 : -2.6) * (1 - S.cam * (P ? .2 : .6))).addScaledVector(cUp, P ? 2.2 - S.cam * 1.2 : 0);
     camera.lookAt(look); camera.updateMatrixWorld();
     // hand enters from the lower right, holding the stone; a slight living sway
     const e = 1 - S.hand;
-    root.position.copy(right).multiplyScalar(e * 16).addScaledVector(cUp, -e * 9 + Math.sin(t * .9) * .08 * S.hand).addScaledVector(Vh, Math.sin(t * .6) * .05);
-    root.quaternion.copy(restQ).premultiply(qSway.setFromAxisAngle(Vh, e * -.35 + Math.sin(t * .7) * .012));
+    root.position.copy(right).multiplyScalar(e * (P ? 9 : 16)).addScaledVector(cUp, -e * (P ? 16 : 9) + Math.sin(t * .9) * .08 * S.hand).addScaledVector(Vh, Math.sin(t * .6) * .05);
+    root.quaternion.copy(restQ).premultiply(qSway.setFromAxisAngle(Vh, Math.sin(t * .7) * .012));
     gemGroup.position.copy(root.position);
     // torch
     const p = S.torch * S.flicker;
@@ -189,7 +192,7 @@ export async function runIntro({ canvas, reduce, onCaption, onDone, onReady, onF
     // the room itself takes on the colour of the light that came through the stone
     v.setBgMix('#0a1f6e', Math.min(1, S.expand * 1.4) * .85);
     amb.color.set('#26304f').lerp(SAPPHIRE, S.expand); amb.intensity = .35 + S.expand * 2.2;
-    rim.intensity = .25 + S.blue * .6;
+    rim.intensity = .7 + S.blue * .6;
     dustMat.uniforms.uW.value = p; dustMat.uniforms.uB.value = S.blue * p; dustMat.uniforms.uTime.value = t;
     // veil follows the stone on screen
     tmp.copy(gemGroup.position).project(camera);
@@ -216,6 +219,12 @@ export async function runIntro({ canvas, reduce, onCaption, onDone, onReady, onF
     .call(() => onCaption && onCaption('Hold Ceylon to the light.'), null, 4.4)
     .to(S, { expand: 1, duration: 2.6, ease: 'power2.in' }, 6.0)
     .call(() => onCaption && onCaption(''), null, 7.2);
-  if (new URLSearchParams(location.search).has('paused')) tl.pause();
+  const QS = new URLSearchParams(location.search);
+  if (QS.has('paused')) tl.pause();
+  // offline capture for the phone video: deterministic time, one frame per call
+  if (QS.has('capture')) {
+    tl.eventCallback('onComplete', null); tl.pause(); v.pauseRender();
+    return { v, timeline: tl, shot(t) { tl.seek(t, true); frame(1 / 30, t * 1000); v.renderNow(); return renderer.domElement.toDataURL('image/jpeg', .94); } };
+  }
   return { v, timeline: tl, skip() { tl.progress(1); } };
 }

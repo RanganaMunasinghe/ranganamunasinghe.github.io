@@ -33,6 +33,10 @@ a{color:inherit;text-decoration:none}
 .fallback h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.6rem,7vw,5.6rem);line-height:.95}
 .fallback h1 em{color:#f7e3a1}
 .fallback p{margin:18px auto 28px;max-width:420px;color:rgba(251,250,247,.75)}
+video.film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#020308;display:none}
+.mobile video.film{display:block}.mobile canvas{display:none}
+.tap{position:fixed;inset:0;z-index:7;display:none;place-items:center;background:rgba(2,3,8,.35)}
+.tap.on{display:grid}.tap button{padding:16px 28px;border-radius:999px;border:1px solid rgba(247,227,161,.5);background:rgba(2,3,8,.6);color:#f7e3a1;font:700 13px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .cover{position:fixed;inset:0;z-index:8;background:#020308;transition:opacity 1.2s;pointer-events:none}
 .cover.off{opacity:0}
 .load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;font-size:10px;letter-spacing:.3em;color:rgba(247,227,161,.7);transition:opacity .6s}
@@ -44,8 +48,10 @@ a{color:inherit;text-decoration:none}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C5A746"/><stop offset=".5" stop-color="#F7E3A1"/><stop offset="1" stop-color="#E2C068"/></linearGradient></defs></svg>
 <script>
 // safety net: if 3D has not drawn a frame after 12 s (old browser, GPU trouble), show the simple version
-setTimeout(function(){ if(!window.__introOk){ document.body.classList.add('no3d'); ['cover','load'].forEach(function(id){var e=document.getElementById(id); if(e) e.classList.add('off');}); } }, 12000);
+setTimeout(function(){ if(!window.__introOk && !document.body.classList.contains('mobile')){ document.body.classList.add('no3d'); ['cover','load'].forEach(function(id){var e=document.getElementById(id); if(e) e.classList.add('off');}); } }, 12000);
 </script>
+<video class="film" id="film" muted playsinline preload="none" aria-label="A hand raises a blue sapphire into a torch beam"><source src="media/intro-vertical.mp4" type="video/mp4"></video>
+<div class="tap" id="tap"><button id="tapBtn">Play the intro</button></div>
 <canvas id="c" aria-label="A hand raises a blue sapphire into a torch beam"></canvas>
 <div class="cover" id="cover"></div><div class="load" id="load">LOADING</div>
 <header class="top">
@@ -59,7 +65,9 @@ setTimeout(function(){ if(!window.__introOk){ document.body.classList.add('no3d'
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script type="module">
-import { runIntro } from './js/intro.js';
+// phones get a pre-rendered film of the same scene (rendered at full quality, vertical framing);
+// laptops and desktops render it live in 3D
+const mobile = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 600;
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // clean URLs (/collections/) where the host serves folder indexes; explicit file elsewhere
@@ -74,8 +82,26 @@ addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 const cap = $('#cap'); let capT;
 const caption = t => { cap.classList.remove('on'); clearTimeout(capT); if (t) capT = setTimeout(() => { cap.textContent = t; cap.classList.add('on'); }, 450); };
 const has3d = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
-if (!has3d) { document.body.classList.add('no3d'); $('#cover').classList.add('off'); $('#load').classList.add('off'); }
+const film = $('#film');
+// captions follow the film's clock (same timing as the live version)
+const CAPS = [[.5, 'Ratnapura, Sri Lanka'], [2.4, 'Every dealer here carries a torch.'], [4.4, 'Hold Ceylon to the light.'], [7.2, '']];
+if (mobile) {
+  window.__introOk = true;
+  document.body.classList.add('mobile');
+  film.poster = 'media/intro-poster.jpg'; film.preload = 'auto'; film.load();
+  const ready = () => { $('#load').classList.add('off'); $('#cover').classList.add('off'); };
+  let ci = 0;
+  film.addEventListener('timeupdate', () => { while (ci < CAPS.length && film.currentTime >= CAPS[ci][0]) caption(CAPS[ci++][1]); });
+  film.addEventListener('ended', go);
+  film.addEventListener('error', () => { ready(); document.body.classList.add('no3d'); });
+  const play = () => film.play().then(() => { $('#tap').classList.remove('on'); }).catch(() => { ready(); $('#tap').classList.add('on'); });
+  $('#tapBtn').addEventListener('click', play);
+  if (reduce) { ready(); film.removeAttribute('autoplay'); caption('Hold Ceylon to the light.'); $('#enter').classList.add('on'); film.addEventListener('click', play); }
+  else { film.addEventListener('playing', ready, { once: true }); film.addEventListener('loadeddata', ready, { once: true }); play(); }
+}
+else if (!has3d) { document.body.classList.add('no3d'); $('#cover').classList.add('off'); $('#load').classList.add('off'); }
 else {
+  const { runIntro } = await import('./js/intro.js');
   try {
     const fallback = () => { document.body.classList.add('no3d'); $('#cover').classList.add('off'); $('#load').classList.add('off'); try { window.__intro && window.__intro.timeline && window.__intro.timeline.kill(); } catch (e) {} };
     const intro = await runIntro({ canvas: $('#c'), reduce, onCaption: caption, onDone: go, onFail: fallback, onFirstFrame: () => { window.__introOk = true; },
